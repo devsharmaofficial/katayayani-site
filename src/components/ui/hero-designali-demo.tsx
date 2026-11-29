@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect } from "react";
 import Link from "next/link";
 import { renderCanvas, ShineBorder, TypeWriter } from "@/components/ui/hero-designali";
@@ -70,14 +69,10 @@ export const Hero = () => {
         className="pointer-events-none absolute inset-0 mx-auto z-0"
         id="canvas"
       ></canvas>
-      <Image
-        width={1512}
-        height={550}
-        className="absolute left-1/2 top-0 -z-20 -translate-x-1/2 opacity-30"
-        src="https://raw.githubusercontent.com/designali-in/designali/refs/heads/main/apps/www/public/images/gradient-background-top.png"
-        alt=""
-        role="presentation"
-        priority
+      {/* Decorative top glow. Local CSS gradient — no external image request. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-0 -z-20 h-[550px] w-[1512px] max-w-full -translate-x-1/2 opacity-30 bg-[radial-gradient(ellipse_at_top,rgba(17,118,76,0.55),rgba(249,115,22,0.25)_45%,transparent_75%)]"
       />
     </section>
   );
