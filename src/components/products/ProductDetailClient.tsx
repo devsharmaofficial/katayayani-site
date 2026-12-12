@@ -363,6 +363,11 @@ export default function ProductDetailClient({
                                className="object-cover opacity-60"
                                sizes="80px"
                              />
+                             {media.data.url?.includes("/shorts/") && (
+                               <span className="absolute top-1 left-1 px-1 py-0.5 rounded bg-gradient-to-r from-[#f09433] via-[#c13584] to-[#bc1888] text-[8px] font-black text-white tracking-wide">
+                                 REEL
+                               </span>
+                             )}
                              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                                <svg className="w-8 h-8 text-white drop-shadow-md" fill="currentColor" viewBox="0 0 24 24">
                                  <path d="M8 5v14l11-7z" />
