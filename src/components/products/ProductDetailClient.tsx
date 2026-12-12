@@ -258,7 +258,6 @@ export default function ProductDetailClient({
                             title={`${product.name} Instagram Reel`}
                             frameBorder="0"
                             scrolling="no"
-                            sandbox="allow-scripts allow-same-origin allow-presentation"
                             allowFullScreen
                             className="w-full max-w-[380px] h-full bg-white rounded-lg border-0"
                           />
@@ -1022,7 +1021,6 @@ export default function ProductDetailClient({
                         title={`${product.name} Instagram Reel`}
                         frameBorder="0"
                         scrolling="no"
-                        sandbox="allow-scripts allow-same-origin allow-presentation"
                         allowFullScreen
                         className="w-full h-[80vh] max-h-[680px] rounded-2xl bg-white border-0"
                       />
