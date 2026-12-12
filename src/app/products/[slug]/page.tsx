@@ -1,8 +1,13 @@
 import { notFound } from "next/navigation";
-import { getProductBySlug, getRelatedProducts } from "@/lib/products";
+import {
+  getProductWithLiveMedia,
+  getRelatedProductsWithLiveMedia,
+} from "@/lib/product-media";
 import { generateProductSchema, generateBreadcrumbSchema } from "@/lib/structured-data";
 import { averageRating, reviewCount } from "@/lib/testimonials";
 import ProductDetailClient from "@/components/products/ProductDetailClient";
+
+export const revalidate = 60;
 
 export default async function ProductDetailPage({
   params,
@@ -10,13 +15,13 @@ export default async function ProductDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await getProductWithLiveMedia(slug);
 
   if (!product) {
     notFound();
   }
 
-  const relatedProducts = getRelatedProducts(slug);
+  const relatedProducts = await getRelatedProductsWithLiveMedia(slug);
   const productSchema = generateProductSchema(product);
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: "Home", url: "/" },

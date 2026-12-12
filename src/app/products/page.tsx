@@ -14,7 +14,7 @@ import ScrollReveal, {
 import { GradientText } from "@/components/ui/gradient-text-fill";
 import { Hero } from "@/components/ui/hero-designali-demo";
 import { LogoCloud } from "@/components/ui/logo-cloud-2";
-import { getAllProducts } from "@/lib/products";
+import { getAllProductsWithLiveMedia } from "@/lib/product-media";
 import {
   SwarajLogo,
   MahindraLogo,
@@ -28,8 +28,10 @@ import {
   PowertracLogo
 } from "@/components/ui/BrandLogos";
 
-export default function ProductsPage() {
-  const allProducts = getAllProducts();
+export const revalidate = 60;
+
+export default async function ProductsPage() {
+  const allProducts = await getAllProductsWithLiveMedia();
 
   // ─── JSON-LD PRODUCT LIST SCHEMA (Dynamic for 11 Brands) ───────────────────
   const productListSchema = {

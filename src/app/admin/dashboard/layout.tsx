@@ -29,6 +29,12 @@ export default async function DashboardLayout({ children }: { children: React.Re
             >
               🎯 Leads
             </Link>
+            <Link
+              href="/admin/dashboard/products"
+              className="px-4 py-1.5 text-sm font-bold rounded-lg transition-all hover:bg-white hover:shadow-sm text-gray-600 hover:text-gray-900"
+            >
+              🖼️ Product Media
+            </Link>
           </nav>
         </div>
         <form action={logoutAction}>

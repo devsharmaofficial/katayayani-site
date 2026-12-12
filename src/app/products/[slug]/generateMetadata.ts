@@ -1,6 +1,7 @@
 import { SITE_URL, getAbsoluteImageUrl } from "@/config/site";
 import type { Metadata } from "next";
-import { getProductBySlug, getProductSlugs } from "@/lib/products";
+import { getProductSlugs } from "@/lib/products";
+import { getProductWithLiveMedia } from "@/lib/product-media";
 
 const BRAND = "Katayayani Enterprises";
 
@@ -44,7 +45,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await getProductWithLiveMedia(slug);
 
   if (!product) {
     return {

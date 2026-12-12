@@ -38,3 +38,23 @@ model Lead {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }
+
+model ProductMedia {
+  id          String   @id @default(cuid())
+  productSlug String
+  type        String
+  url         String
+  alt         String   @default("")
+  sortOrder   Int      @default(0)
+  isPrimary   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([productSlug, sortOrder])
+}
+
+model ProductMediaConfig {
+  productSlug    String   @id
+  useCustomMedia Boolean  @default(true)
+  updatedAt      DateTime @updatedAt
+}

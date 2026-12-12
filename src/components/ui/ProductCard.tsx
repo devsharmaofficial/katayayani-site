@@ -107,6 +107,12 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                   sizes="(max-width: 640px) 300px, (max-width: 1024px) 380px, 380px"
                   quality={priority && idx === 0 ? 60 : 35}
+                  unoptimized={
+                    Boolean(img.src) &&
+                    img.src.startsWith("http") &&
+                    !img.src.includes("blob.vercel-storage.com") &&
+                    !img.src.includes("img.youtube.com")
+                  }
                   priority={priority && idx === 0}
                   loading={priority && idx === 0 ? undefined : "lazy"}
                 />

@@ -13,7 +13,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import FloatingActions from "@/components/layout/FloatingActions";
 import dynamic from "next/dynamic";
-import { getAllProducts } from "@/lib/products";
+import { getAllProductsWithLiveMedia } from "@/lib/product-media";
 import { getAllBrands } from "@/lib/brands";
 import { GetStartedButton } from "@/components/ui/get-started-button";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
@@ -39,8 +39,10 @@ const indianStates = [
 
 import ReactDOM from "react-dom";
 
-export default function HomePage() {
-  const allProducts = getAllProducts();
+export const revalidate = 60;
+
+export default async function HomePage() {
+  const allProducts = await getAllProductsWithLiveMedia();
   const brands = getAllBrands();
   return (
     <>

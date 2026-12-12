@@ -44,6 +44,15 @@ interface ProductDetailClientProps {
   reviewCount: number;
 }
 
+function isExternalUnconfiguredHost(src: string): boolean {
+  return (
+    src.startsWith("http") &&
+    !src.includes("blob.vercel-storage.com") &&
+    !src.includes("img.youtube.com") &&
+    !src.includes("googleusercontent.com")
+  );
+}
+
 export default function ProductDetailClient({
   product,
   relatedProducts,
@@ -69,7 +78,9 @@ export default function ProductDetailClient({
         videoId = url.split("youtu.be/")[1].split("?")[0];
       }
       if (videoId) {
-        media.push({ type: 'video', data: { url, videoId } });
+        media.push({ type: 'video', data: { kind: 'youtube', url, videoId } });
+      } else if (url) {
+        media.push({ type: 'video', data: { kind: 'direct', url } });
       }
     });
     return media;
@@ -192,10 +203,11 @@ export default function ProductDetailClient({
                           fill
                           className="object-contain"
                           sizes="(max-width: 1024px) 100vw, 60vw"
+                          unoptimized={isExternalUnconfiguredHost(allMedia[selectedImage].data.src ?? "")}
                           priority
                           fetchPriority="high"
                         />
-                      ) : (
+                      ) : allMedia[selectedImage]?.data.kind === 'youtube' ? (
                         <iframe
                           width="100%"
                           height="100%"
@@ -206,6 +218,15 @@ export default function ProductDetailClient({
                           allowFullScreen
                           className="w-full h-full"
                         ></iframe>
+                      ) : (
+                        <video
+                          key={allMedia[selectedImage]?.data.url}
+                          src={allMedia[selectedImage]?.data.url}
+                          controls
+                          playsInline
+                          preload="metadata"
+                          className="w-full h-full object-contain bg-black"
+                        />
                       )}
                     </div>
                   </div>
@@ -287,8 +308,9 @@ export default function ProductDetailClient({
                             fill
                             className="object-cover"
                             sizes="80px"
+                            unoptimized={isExternalUnconfiguredHost(media.data.src ?? "")}
                           />
-                        ) : (
+                        ) : media.data.kind === 'youtube' ? (
                           <div className="w-full h-full relative group flex items-center justify-center bg-black">
                             <Image 
                                src={`https://img.youtube.com/vi/${media.data.videoId}/hqdefault.jpg`}
@@ -302,6 +324,21 @@ export default function ProductDetailClient({
                                  <path d="M8 5v14l11-7z" />
                                </svg>
                              </div>
+                          </div>
+                        ) : (
+                          <div className="w-full h-full relative group flex items-center justify-center bg-slate-900">
+                            <video
+                              src={media.data.url}
+                              muted
+                              playsInline
+                              preload="metadata"
+                              className="w-full h-full object-cover opacity-70 pointer-events-none"
+                            />
+                            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                              <svg className="w-8 h-8 text-white drop-shadow-md" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M8 5v14l11-7z" />
+                              </svg>
+                            </div>
                           </div>
                         )}
                       </button>
@@ -897,9 +934,10 @@ export default function ProductDetailClient({
                     fill
                     className="object-contain pointer-events-none"
                     sizes="100vw"
+                    unoptimized={isExternalUnconfiguredHost(allMedia[selectedImage].data.src ?? "")}
                     priority
                   />
-                  ) : (
+                  ) : allMedia[selectedImage]?.data.kind === 'youtube' ? (
                     <div className="w-full h-full max-w-4xl mx-auto flex items-center justify-center">
                       <iframe
                         width="100%"
@@ -911,6 +949,16 @@ export default function ProductDetailClient({
                         allowFullScreen
                         className="w-full aspect-video"
                       ></iframe>
+                    </div>
+                  ) : (
+                    <div className="w-full h-full max-w-4xl mx-auto flex items-center justify-center">
+                      <video
+                        src={allMedia[selectedImage]?.data.url}
+                        controls
+                        autoPlay
+                        playsInline
+                        className="w-full max-h-[80vh] aspect-video bg-black rounded-xl"
+                      />
                     </div>
                   )}
                 </div>
