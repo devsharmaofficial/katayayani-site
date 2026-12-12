@@ -2289,12 +2289,36 @@ const KATAYAYANI_INSTAGRAM_REELS = [
   "https://www.instagram.com/reel/Dbv_SG5hyOB/",
 ];
 
+const KATAYAYANI_YOUTUBE_SHORTS = [
+  "https://youtube.com/shorts/ct35ydK7Z_g",
+  "https://youtube.com/shorts/-tSXzjKu17A",
+  "https://youtube.com/shorts/UhsBJOETVRI",
+  "https://youtube.com/shorts/UdOJf6It_TA",
+  "https://youtube.com/shorts/sHBdDOuziVI",
+  "https://youtube.com/shorts/gQT_ke2q5To",
+  "https://youtube.com/shorts/m9KhEgoSXUM",
+  "https://youtube.com/shorts/UL6jtWMHmtI",
+  "https://youtube.com/shorts/c1hL6fj8VjQ",
+  "https://youtube.com/shorts/ap38alCuUxY",
+  "https://youtube.com/shorts/3STNVrRyyP0",
+  "https://youtube.com/shorts/koeGb8HLNgs",
+  "https://youtube.com/shorts/dmhwYUss980",
+  "https://youtube.com/shorts/6HTWN0JjXA4",
+  "https://youtube.com/shorts/NCVo8d9WqUM",
+];
+
 function withProductReels(product: Product, idx: number): Product {
   const total = KATAYAYANI_INSTAGRAM_REELS.length;
   const firstReel = KATAYAYANI_INSTAGRAM_REELS[(idx * 3) % total];
   const secondReel = KATAYAYANI_INSTAGRAM_REELS[(idx * 3 + 5) % total];
   const existing = product.videos || [];
-  const merged = Array.from(new Set([...existing, firstReel, secondReel]));
+  const fallbackShort =
+    existing.length === 0
+      ? [KATAYAYANI_YOUTUBE_SHORTS[(idx * 4) % KATAYAYANI_YOUTUBE_SHORTS.length]]
+      : [];
+  const merged = Array.from(
+    new Set([...existing, ...fallbackShort, firstReel, secondReel])
+  );
   return { ...product, videos: merged };
 }
 
