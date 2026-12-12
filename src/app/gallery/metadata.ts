@@ -3,26 +3,15 @@ import type { Metadata } from "next";
 
 
 export const metadata: Metadata = {
-  title: { absolute: "Tractor Fiber Hood Gallery | Real Photos — Swaraj, Mahindra, Sonalika | Katayayani Enterprises" },
+  title: { absolute: "Tractor Fiber Hood Photos & Gallery | Katayayani" },
   description:
-    "Browse the Katayayani Enterprises product gallery — real photos of premium tractor fiber hood (punjabi hood / fiber chatri) for Swaraj 744/855, Mahindra, Sonalika, Eicher, New Holland & all brands. See quality before you buy. Home delivery all over India.",
+    "View real photos of tractor fiber hoods, punjabi hoods & fiber chatris for Swaraj, Mahindra, Sonalika, Eicher & New Holland. Pan-India delivery.",
   keywords: [
     "tractor fiber hood gallery",
     "tractor fiber hood photos",
-    "tractor fiber hood images",
     "punjabi hood gallery",
     "fiber chatri photos",
-    "tractor fiber hood gallery India",
-    "tractor canopy real photos",
-    "swaraj fiber hood images",
-    "mahindra fiber hood photos",
-    "sonalika fiber hood gallery",
-    "tractor fiber hood product images",
-    "fiber hood for tractor gallery",
-    "Katayayani canopy gallery",
-    "tractor fiber hood product photos",
-    "tractor fiber hood design photos",
-    "tractor fiber hood real images India",
+    "tractor fiber hood design",
   ],
   alternates: {
     canonical: `${SITE_URL}/gallery`,

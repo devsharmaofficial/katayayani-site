@@ -34,7 +34,7 @@ const faqData = [
   {
     question: "Is home delivery available for tractor fiber hood?",
     answer:
-      "Yes! Katayayani Enterprises delivers tractor fiber hood (punjabi hood / fiber chatri) to any state in India — Punjab, Haryana, Uttar Pradesh, Gujarat, Maharashtra, Rajasthan, Madhya Pradesh, and all other states. Delivery typically takes 4–5 days. Order online via WhatsApp or call us at +91-9358273054.",
+      "Yes! Katayayani Enterprises delivers tractor fiber hood (punjabi hood / fiber chatri) to any state in India — Punjab, Haryana, Uttar Pradesh, Gujarat, Maharashtra, Rajasthan, Madhya Pradesh, and all other states. Orders process in 1–3 business days, with Express delivery in 3–5 business days and Standard transport delivery in 10–12 business days. Order online via WhatsApp or call +91-9358273054.",
   },
 
   {
@@ -98,6 +98,12 @@ const brandModels = [
     keyword: "Farmtrac Tractor Fiber Hood",
     slug: "farmtrac-frp-canopy",
     models: ["Farmtrac 60", "Farmtrac 45", "Farmtrac 6055", "Farmtrac 50"],
+  },
+  {
+    brand: "John Deere",
+    keyword: "John Deere Fiber Hood",
+    slug: "john-deere-frp-canopy",
+    models: ["John Deere 5050D", "John Deere 5310", "John Deere 5045D", "John Deere 5210"],
   },
 ];
 
@@ -269,7 +275,7 @@ export default function HomepageSEOContent() {
               </p>
               <p>
                 Order your <strong>tractor fiber hood online</strong> — simply WhatsApp or call us and
-                we ship anywhere in India within 4–5 days. Bulk orders and dealership inquiries welcome.
+                we dispatch from Meerut within 1–3 business days across India (Express 3–5 days, Standard 10–12 days). Bulk orders and dealership inquiries welcome.
               </p>
             </div>
           </div>
@@ -280,17 +286,18 @@ export default function HomepageSEOContent() {
               Top Searched Tractor Fiber Hoods &amp; Prices
             </h2>
             <div className="flex flex-wrap justify-center gap-3 max-w-[1000px] mx-auto">
+              <Link href="/products/punjabi-tractor-hood" className="bg-white border border-gray-200 text-[#012d1d] text-[13px] font-semibold px-4 py-2 rounded-full hover:border-[#012d1d] hover:bg-[#f8faf9] transition-all shadow-sm">Punjabi Tractor Hood Price</Link>
+              <Link href="/products/tractor-fiber-chatri" className="bg-white border border-gray-200 text-[#012d1d] text-[13px] font-semibold px-4 py-2 rounded-full hover:border-[#012d1d] hover:bg-[#f8faf9] transition-all shadow-sm">Tractor Fiber Chatri Price</Link>
+              <Link href="/products/tractor-u-pipe-and-fiber-hood" className="bg-white border border-gray-200 text-[#012d1d] text-[13px] font-semibold px-4 py-2 rounded-full hover:border-[#012d1d] hover:bg-[#f8faf9] transition-all shadow-sm">Tractor U-Pipe &amp; Fiber Hood</Link>
               <Link href="/products/swaraj-744-fiber-hood" className="bg-white border border-gray-200 text-[#012d1d] text-[13px] font-semibold px-4 py-2 rounded-full hover:border-[#012d1d] hover:bg-[#f8faf9] transition-all shadow-sm">Swaraj 744 Fiber Hood Price</Link>
               <Link href="/products/mahindra-frp-canopy" className="bg-white border border-gray-200 text-[#012d1d] text-[13px] font-semibold px-4 py-2 rounded-full hover:border-[#012d1d] hover:bg-[#f8faf9] transition-all shadow-sm">Mahindra Tractor Fiber Hood Price</Link>
+              <Link href="/products/mahindra-275-fiber-hood" className="bg-white border border-gray-200 text-[#012d1d] text-[13px] font-semibold px-4 py-2 rounded-full hover:border-[#012d1d] hover:bg-[#f8faf9] transition-all shadow-sm">Mahindra 275 Fiber Hood Price</Link>
               <Link href="/products/sonalika-di-750-fiber-hood" className="bg-white border border-gray-200 text-[#012d1d] text-[13px] font-semibold px-4 py-2 rounded-full hover:border-[#012d1d] hover:bg-[#f8faf9] transition-all shadow-sm">Sonalika Tractor Fiber Hood Price</Link>
-
               <Link href="/products/swaraj-855-fiber-hood" className="bg-white border border-gray-200 text-[#012d1d] text-[13px] font-semibold px-4 py-2 rounded-full hover:border-[#012d1d] hover:bg-[#f8faf9] transition-all shadow-sm">Swaraj 855 Fiber Hood Price</Link>
-              <Link href="/products/sonalika-frp-canopy" className="bg-white border border-gray-200 text-[#012d1d] text-[13px] font-semibold px-4 py-2 rounded-full hover:border-[#012d1d] hover:bg-[#f8faf9] transition-all shadow-sm">Sonalika Fiber Chatri Price</Link>
-              <Link href="/products/mahindra-frp-canopy" className="bg-white border border-gray-200 text-[#012d1d] text-[13px] font-semibold px-4 py-2 rounded-full hover:border-[#012d1d] hover:bg-[#f8faf9] transition-all shadow-sm">Mahindra Tractor Fiber Chatri Price</Link>
-              <Link href="/products" className="bg-white border border-gray-200 text-[#012d1d] text-[13px] font-semibold px-4 py-2 rounded-full hover:border-[#012d1d] hover:bg-[#f8faf9] transition-all shadow-sm">Fiber Hood For Tractor Price</Link>
-              <Link href="/products" className="bg-white border border-gray-200 text-[#012d1d] text-[13px] font-semibold px-4 py-2 rounded-full hover:border-[#012d1d] hover:bg-[#f8faf9] transition-all shadow-sm">Punjabi Tractor Hood Price</Link>
-              <Link href="/products" className="bg-white border border-gray-200 text-[#012d1d] text-[13px] font-semibold px-4 py-2 rounded-full hover:border-[#012d1d] hover:bg-[#f8faf9] transition-all shadow-sm">Tractor Fiber Chatri Price</Link>
-              <Link href="/products" className="bg-white border border-gray-200 text-[#012d1d] text-[13px] font-semibold px-4 py-2 rounded-full hover:border-[#012d1d] hover:bg-[#f8faf9] transition-all shadow-sm">Punjabi Hood Tractor</Link>
+              <Link href="/products/massey-241-fiber-hood" className="bg-white border border-gray-200 text-[#012d1d] text-[13px] font-semibold px-4 py-2 rounded-full hover:border-[#012d1d] hover:bg-[#f8faf9] transition-all shadow-sm">Massey 241 Fiber Hood Price</Link>
+              <Link href="/products/john-deere-5050d-fiber-hood" className="bg-white border border-gray-200 text-[#012d1d] text-[13px] font-semibold px-4 py-2 rounded-full hover:border-[#012d1d] hover:bg-[#f8faf9] transition-all shadow-sm">John Deere 5050D Fiber Hood</Link>
+              <Link href="/products/new-holland-3630-fiber-hood" className="bg-white border border-gray-200 text-[#012d1d] text-[13px] font-semibold px-4 py-2 rounded-full hover:border-[#012d1d] hover:bg-[#f8faf9] transition-all shadow-sm">New Holland 3630 Fiber Hood</Link>
+              <Link href="/products/digitrac-ace-ford-tractor-fiber-hood" className="bg-white border border-gray-200 text-[#012d1d] text-[13px] font-semibold px-4 py-2 rounded-full hover:border-[#012d1d] hover:bg-[#f8faf9] transition-all shadow-sm">Digitrac &amp; ACE Fiber Hood</Link>
             </div>
           </div>
 

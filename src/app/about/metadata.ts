@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 
 
 export const metadata: Metadata = {
-  title: { absolute: "About Katayayani Enterprises | India's #1 Tractor Fiber Hood Manufacturer Meerut UP" },
+  title: { absolute: "About Katayayani Enterprises | Tractor Hood Maker Meerut" },
   description:
-    "Katayayani Enterprises — India's #1 tractor fiber hood (punjabi hood / fiber chatri) manufacturer in Meerut, UP. IndiaMART TrustSEAL verified & GST compliant. Download our corporate product catalogue PDF & watch official video showcases on our YouTube channel. Factory-direct pricing. Call +91-9358273054.",
+    "IndiaMART TrustSEAL & GST verified tractor fiber hood manufacturer in Meerut, UP since 2010. Factory-direct punjabi hoods & fiber chatris across India.",
   keywords: [
     "Katayayani Enterprises about",
     "tractor fiber hood manufacturer Meerut",

@@ -855,6 +855,227 @@ export const blogs: BlogPost[] = [
         "tractor canopy price india",
       ]
     }
+  },
+  {
+    id: "7",
+    slug: "punjabi-tractor-hood-price-vs-fiber-chatri-india-guide",
+    title: "Punjabi Tractor Hood Price vs Fiber Chatri vs Fiber Canopy: 2026 Buyer Guide (Punjab, Gujarat & UP)",
+    excerpt: "Compare Punjabi tractor hood price (₹14,500 factory direct) vs tractor fiber chatri, down-ceiling roof designs, and PVC cloth covers across Punjab, Gujarat, and Uttar Pradesh.",
+    content: `
+      <h2>Punjabi Tractor Hood vs Fiber Chatri vs Tractor Fiber Canopy: Are They Different?</h2>
+      <p>Farmers across North and West India use three regional names for the same core equipment: <strong>tractor fiber hood</strong>, <strong>Punjabi tractor hood</strong> (or Punjabi hood), and <strong>tractor fiber chatri</strong>. While local dealers sometimes price them separately, each refers to an FRP (Fiber Reinforced Plastic / fiberglass) overhead roof mounted on mild-steel U-pipes.</p>
+
+      <p>The practical difference comes down to profile shape, pipe thickness, and interior finish:</p>
+      <ul>
+        <li><strong>Punjabi Tractor Hood (Double-Pipe):</strong> Extra-wide sun overhang, deeper rain drip lip, heavy-duty twin MS U-pipes, and full electrical cutout space for DJ music setups, LED projector lights, and cabin fans. Popular across Punjab, Haryana, and Western UP.</li>
+        <li><strong>Tractor Fiber Chatri (Down-Ceiling Roof):</strong> Clean molded inner down-ceiling finish that insulates against peak summer heat and hides wiring neatly. Widely preferred in Gujarat, Maharashtra, Madhya Pradesh, and South India.</li>
+        <li><strong>Standard PVC / Cloth Chatri (₹1,500–₹3,500):</strong> Cheaper foldable cloth over iron rods, but tears in high winds and offers almost zero heat insulation compared to 5–6 mm fiberglass FRP hoods.</li>
+      </ul>
+
+      <h2>Punjabi Tractor Hood &amp; Fiber Chatri Price Comparison in India (2026)</h2>
+      <div style="overflow-x: auto; margin: 2rem 0; border-radius: 12px; border: 1px solid #e2e8f0;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;">
+          <thead>
+            <tr style="background-color: #012d1d; color: #ffffff;">
+              <th style="padding: 12px 16px;">Variant / Style</th>
+              <th style="padding: 12px 16px;">Best Suited Tractors</th>
+              <th style="padding: 12px 16px;">Typical Market Price</th>
+              <th style="padding: 12px 16px;">Katayayani Factory Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background-color: #ffffff;">
+              <td style="padding: 12px 16px; font-weight: bold;"><a href="/products/punjabi-tractor-hood" style="color: #012d1d; text-decoration: underline;">Punjabi Tractor Hood (Double Pipe)</a></td>
+              <td style="padding: 12px 16px;">Swaraj 855/744, Sonalika 750, NH 3630</td>
+              <td style="padding: 12px 16px; color: #64748b;">₹16,500 – ₹20,000</td>
+              <td style="padding: 12px 16px; color: #166534; font-weight: 800;">₹14,500 (Incl. GST)</td>
+            </tr>
+            <tr style="background-color: #f8fafc;">
+              <td style="padding: 12px 16px; font-weight: bold;"><a href="/products/tractor-fiber-chatri" style="color: #012d1d; text-decoration: underline;">Tractor Fiber Chatri (Down Ceiling)</a></td>
+              <td style="padding: 12px 16px;">Mahindra 575/275, Massey 241, Eicher 380</td>
+              <td style="padding: 12px 16px; color: #64748b;">₹15,000 – ₹18,500</td>
+              <td style="padding: 12px 16px; color: #166534; font-weight: 800;">₹14,500 (Incl. GST)</td>
+            </tr>
+            <tr style="background-color: #ffffff;">
+              <td style="padding: 12px 16px; font-weight: bold;"><a href="/products/tractor-music-system-fiber-hood-dj-canopy-punjabi-chatri" style="color: #012d1d; text-decoration: underline;">Modified / Music System Fiber Hood</a></td>
+              <td style="padding: 12px 16px;">Swaraj 855, John Deere 5310, Arjun Novo</td>
+              <td style="padding: 12px 16px; color: #64748b;">₹18,000 – ₹24,000</td>
+              <td style="padding: 12px 16px; color: #166534; font-weight: 800;">₹14,500+ (Custom Quote)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Regional Demand &amp; Home Delivery: Punjab, Gujarat &amp; Uttar Pradesh</h2>
+      <p>Instead of searching local classifieds like OLX Punjab for secondhand cracked hoods or paying middleman markups in Rajkot, Ludhiana, or Barnala, farmers can order brand-new virgin-FRP canopies directly from our Meerut factory. Orders process within 1–3 business days, with Express shipping in 3–5 business days and Standard transport delivery in 10–12 business days across Punjab, Haryana, Gujarat, UP, Rajasthan, MP, and South India.</p>
+
+      <h2>Down Ceiling Design &amp; Modified Tractor Fiber Hood Options</h2>
+      <p>Our molded <strong>tractor fiber hood down ceiling</strong> design uses smooth inner fiberglass skin with recessed channels for wiring, roof fans, and grab handles. Whether you want a factory-matched Mahindra crimson red chatri or a bold modified Swaraj Punjabi hood, every shell comes with UV-stabilized automotive PU gelcoat so paint stays glossy for years.</p>
+    `,
+    author: "Katayayani Enterprises",
+    publishedAt: "2026-11-28",
+    readTime: "6 min read",
+    image: "/products/swaraj/swaraj_hero_v3.avif",
+    tags: ["Punjabi Tractor Hood", "Fiber Chatri Price", "Down Ceiling Design", "Punjab & Gujarat Delivery"],
+    seo: {
+      title: "Punjabi Tractor Hood Price vs Fiber Chatri Guide",
+      description: "Compare Punjabi tractor hood price (₹14,500) vs fiber chatri & down-ceiling FRP canopies across Punjab, Gujarat & UP. Direct Meerut factory rates.",
+      keywords: [
+        "punjabi tractor hood price",
+        "punjabi hood",
+        "tractor fiber chatri price",
+        "tractor fiber chatri price in punjab",
+        "tractor fiber hood price in gujarat",
+        "tractor fiber hood down ceiling design",
+        "tractor fiber hood modified",
+      ],
+    },
+    faqs: [
+      {
+        question: "What is the Punjabi tractor hood price in Punjab and UP?",
+        answer: "At Katayayani Enterprises, a heavy-duty double-pipe Punjabi tractor hood starts at ₹14,500 inclusive of 5% GST and full mounting hardware, compared to ₹17,500–₹20,000 at local dealers.",
+      },
+      {
+        question: "What is the difference between a tractor fiber hood and fiber chatri?",
+        answer: "Both refer to an FRP fiberglass tractor roof canopy. Punjabi hood usually emphasizes heavy double-pipe styling, while fiber chatri often includes a neat down-ceiling inner roof finish.",
+      },
+    ],
+  },
+  {
+    id: "8",
+    slug: "tractor-u-pipe-fiber-hood-accessories-fan-repair-guide",
+    title: "Tractor U Pipe, Fiber Hood Accessories, Fan & Fiberglass Repair Guide (2026)",
+    excerpt: "Complete guide to tractor U-pipe and fiber hood combos, 12V cabin fans, grab handles, fitting hardware, and fiberglass tractor hood repair tips.",
+    content: `
+      <h2>Why the Tractor U-Pipe Matters Just as Much as the Fiber Hood</h2>
+      <p>Even the thickest fiberglass canopy will crack around the bolt holes if mounted on thin, unbraced pipe. That is why buying a matched <a href="/products/tractor-u-pipe-and-fiber-hood">tractor U-pipe and fiber hood bundle</a> is critical. At Katayayani Enterprises, our support pillars use heavy-gauge mild steel tubing with powder-coated anti-rust paint, wide fender footplates, and rubber anti-vibration bushes.</p>
+
+      <h2>Essential Tractor Fiber Hood Accessories Included or Available</h2>
+      <ul>
+        <li><strong>Heavy-Duty 12V Tractor Fiber Hood Fan:</strong> Low-power copper-winding cabin fan mounted cleanly into the down ceiling to keep airflow steady during slow rotavator passes.</li>
+        <li><strong>Ergonomic Safety Grab Handles:</strong> Bolted directly through steel backing plates on the U-pipes for safer mounting and dismounting on tall tractors.</li>
+        <li><strong>LED Projector &amp; Indicator Lights:</strong> Bright front work beams, DRL strips, and rear tail/indicator housings pre-routed for 12V tractor batteries.</li>
+        <li><strong>Lockable Overhead Toolbox &amp; Side Mirrors:</strong> Keeps wrenches, pins, and mobile phones dry and secure during field shifts.</li>
+      </ul>
+
+      <h2>Fiberglass Tractor Hood Repair &amp; Preventive Maintenance</h2>
+      <p>If an older secondhand canopy develops hairline stress cracks near the rear fender bracket, never bolt metal washers straight onto bare fiberglass. Instead:</p>
+      <ol>
+        <li>Sand the crack cleanly on the underside and patch with 2 layers of chopped-strand fiberglass mat and polyester resin.</li>
+        <li>Insert thick rubber damping pads between the MS U-pipe bracket and the FRP shell so engine vibration does not transfer directly into the laminate.</li>
+        <li>Use nylon lock-nuts on all 8 mounting bolts and re-check torque after the first 25 hours of plowing.</li>
+      </ol>
+
+      <p>Need a complete replacement kit? Order our ready-to-fit <a href="/products/tractor-u-pipe-and-fiber-hood">Tractor U-Pipe and Fiber Hood Combo (₹14,500)</a> or explore our <a href="/blogs/how-to-install-fiber-hood-on-tractor">step-by-step installation guide</a>.</p>
+    `,
+    author: "Katayayani Enterprises",
+    publishedAt: "2026-11-29",
+    readTime: "5 min read",
+    image: "/products/home_page/yatuxwffrnysit3matir.avif",
+    tags: ["Tractor U Pipe", "Fiber Hood Accessories", "12V Roof Fan", "Fiberglass Repair"],
+    seo: {
+      title: "Tractor U Pipe, Fiber Hood Accessories & Repair Guide",
+      description: "Complete guide to tractor U-pipe and fiber hood combos, 12V roof fans, grab handles & fiberglass hood repair tips direct from Meerut manufacturer.",
+      keywords: [
+        "tractor u pipe and fiber hood price",
+        "tractor u pipe and fiber hood",
+        "tractor fiber hood accessories",
+        "tractor fiber hood fan price",
+        "tractor fiber hood handle",
+        "fiberglass tractor hood repair",
+        "tractor fiber hood manufacturing",
+      ],
+    },
+    faqs: [
+      {
+        question: "Does the ₹14,500 fiber hood price include the tractor U-pipe and mounting bolts?",
+        answer: "Yes. Every Katayayani Enterprises canopy ships with custom-fit heavy MS U-pipes, fender plates, rubber anti-vibration bushes, and interlocking bolts.",
+      },
+    ],
+  },
+  {
+    id: "9",
+    slug: "massey-241-farmtrac-eicher-new-holland-3630-fiber-hood-price",
+    title: "Massey 241, Farmtrac, Eicher, New Holland 3630 & John Deere 5050D Fiber Hood Price List",
+    excerpt: "Model-wise 2026 price & fitment breakdown for Massey 241, Massey 1035, New Holland 3630, John Deere 5050D/5310, Eicher 380, Farmtrac 60, Digitrac & ACE tractors.",
+    content: `
+      <h2>Model-Specific Fitment Guide &amp; Factory Pricing (2026)</h2>
+      <p>Different tractor series have distinct rear fender bolt patterns, ROPS widths, and hood colors. Instead of forcing a generic clamp onto your tractor, choose a model-matched canopy built to factory measurements in Meerut:</p>
+
+      <div style="overflow-x: auto; margin: 2rem 0; border-radius: 12px; border: 1px solid #e2e8f0;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;">
+          <thead>
+            <tr style="background-color: #012d1d; color: #ffffff;">
+              <th style="padding: 12px 16px;">Tractor Brand &amp; Model</th>
+              <th style="padding: 12px 16px;">Matched Paint Finish</th>
+              <th style="padding: 12px 16px;">Factory Price</th>
+              <th style="padding: 12px 16px;">Product Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background-color: #ffffff;">
+              <td style="padding: 12px 16px; font-weight: bold;">Massey 241 DI / 1035 DI</td>
+              <td style="padding: 12px 16px;">Massey Crimson Red / Grey</td>
+              <td style="padding: 12px 16px; color: #166534; font-weight: 800;">₹14,500</td>
+              <td style="padding: 12px 16px;"><a href="/products/massey-241-fiber-hood" style="color: #012d1d; text-decoration: underline;">View Massey 241</a></td>
+            </tr>
+            <tr style="background-color: #f8fafc;">
+              <td style="padding: 12px 16px; font-weight: bold;">John Deere 5050D / 5310</td>
+              <td style="padding: 12px 16px;">John Deere Emerald Green</td>
+              <td style="padding: 12px 16px; color: #166534; font-weight: 800;">₹14,500</td>
+              <td style="padding: 12px 16px;"><a href="/products/john-deere-5050d-fiber-hood" style="color: #012d1d; text-decoration: underline;">View JD 5050D</a></td>
+            </tr>
+            <tr style="background-color: #ffffff;">
+              <td style="padding: 12px 16px; font-weight: bold;">New Holland 3630 TX</td>
+              <td style="padding: 12px 16px;">New Holland Royal Blue</td>
+              <td style="padding: 12px 16px; color: #166534; font-weight: 800;">₹14,500</td>
+              <td style="padding: 12px 16px;"><a href="/products/new-holland-3630-fiber-hood" style="color: #012d1d; text-decoration: underline;">View NH 3630</a></td>
+            </tr>
+            <tr style="background-color: #f8fafc;">
+              <td style="padding: 12px 16px; font-weight: bold;">Eicher 380 / 485 / 551</td>
+              <td style="padding: 12px 16px;">Eicher Blue / Red / White</td>
+              <td style="padding: 12px 16px; color: #166534; font-weight: 800;">₹14,500</td>
+              <td style="padding: 12px 16px;"><a href="/products/eicher-380-fiber-hood" style="color: #012d1d; text-decoration: underline;">View Eicher 380</a></td>
+            </tr>
+            <tr style="background-color: #ffffff;">
+              <td style="padding: 12px 16px; font-weight: bold;">Farmtrac 60 / 45 / 6055</td>
+              <td style="padding: 12px 16px;">Escorts Blue / White</td>
+              <td style="padding: 12px 16px; color: #166534; font-weight: 800;">₹14,500</td>
+              <td style="padding: 12px 16px;"><a href="/products/farmtrac-frp-canopy" style="color: #012d1d; text-decoration: underline;">View Farmtrac</a></td>
+            </tr>
+            <tr style="background-color: #f8fafc;">
+              <td style="padding: 12px 16px; font-weight: bold;">Digitrac, ACE &amp; Ford 3600</td>
+              <td style="padding: 12px 16px;">Escorts Blue / ACE Orange</td>
+              <td style="padding: 12px 16px; color: #166534; font-weight: 800;">₹14,500</td>
+              <td style="padding: 12px 16px;"><a href="/products/digitrac-ace-ford-tractor-fiber-hood" style="color: #012d1d; text-decoration: underline;">View Digitrac/ACE</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Also Available: Swaraj 744/855, Mahindra 275/575 &amp; Sonalika DI 750</h2>
+      <p>For North India's highest-selling tractors, check our dedicated model pages for <a href="/products/swaraj-744-fiber-hood">Swaraj 744 Fiber Hood</a>, <a href="/products/swaraj-855-fiber-hood">Swaraj 855 Fiber Hood</a>, <a href="/products/mahindra-275-fiber-hood">Mahindra 275 DI Fiber Hood</a>, and <a href="/products/sonalika-di-750-fiber-hood">Sonalika DI 750 Fiber Hood</a> — all dispatched nationwide with Cash on Delivery support.</p>
+    `,
+    author: "Katayayani Enterprises",
+    publishedAt: "2026-12-01",
+    readTime: "5 min read",
+    image: "/products/messy ferguson/hero_image.avif",
+    tags: ["Massey 241", "New Holland 3630", "John Deere 5050D", "Farmtrac & Eicher"],
+    seo: {
+      title: "Massey 241, NH 3630, JD 5050D & Farmtrac Hood Price",
+      description: "2026 factory price list for Massey 241, 1035, New Holland 3630, John Deere 5050D/5310, Eicher 380, Farmtrac, Digitrac & ACE tractor fiber hoods.",
+      keywords: [
+        "massey 241 tractor fiber hood price",
+        "massey 1035 tractor fiber hood price",
+        "3630 new holland tractor fiber hood price",
+        "john deere 5050d fiber hood price",
+        "john deere 5310 fiber hood price",
+        "eicher tractor fiber hood price",
+        "farmtrac fiber hood price",
+        "digitrac tractor fiber hood price",
+        "ace tractor fiber hood price",
+      ],
+    },
   }
 ];
 
@@ -864,4 +1085,8 @@ export function getAllBlogs(): BlogPost[] {
 
 export function getBlogBySlug(slug: string): BlogPost | undefined {
   return blogs.find((blog) => blog.slug === slug);
+}
+
+export function getBlogSlugs(): string[] {
+  return blogs.map((blog) => blog.slug);
 }

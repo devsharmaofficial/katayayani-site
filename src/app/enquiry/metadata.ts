@@ -3,24 +3,15 @@ import type { Metadata } from "next";
 
 
 export const metadata: Metadata = {
-  title: { absolute: "Request Tractor Fiber Hood Price Quote | Fast Response | Katayayani Enterprises Meerut" },
+  title: { absolute: "Get Tractor Fiber Hood Price Quote | Katayayani" },
   description:
-    "Submit your enquiry for tractor fiber hood (punjabi hood / fiber chatri) price from Katayayani Enterprises. Get the best factory-direct quote for Swaraj 744/855, Mahindra, Sonalika & all tractor brands. 24-hour response guaranteed. Call +91-9358273054.",
+    "Request factory-direct tractor fiber hood, punjabi hood & fiber chatri pricing for Swaraj, Mahindra, Sonalika & all brands. Call +91-9358273054.",
   keywords: [
     "tractor fiber hood price enquiry",
-    "tractor fiber hood price request",
     "punjabi hood price enquiry",
     "fiber chatri price quote",
-    "tractor fiber hood quote",
-    "buy FRP tractor canopy enquiry",
-    "tractor canopy order India",
-    "tractor fiber hood dealer enquiry",
-    "Katayayani enquiry form",
-    "tractor fiber hood home delivery enquiry",
-    "swaraj fiber hood price enquiry",
-    "mahindra fiber hood price request",
-    "sonalika fiber hood enquiry",
-    
+    "tractor fiber hood online",
+    "buy fiber hood for tractor",
   ],
   alternates: {
     canonical: `${SITE_URL}/enquiry`,

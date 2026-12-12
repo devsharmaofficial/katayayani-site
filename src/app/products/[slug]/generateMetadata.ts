@@ -20,12 +20,20 @@ function buildTitle(seoTitle: string): string {
     .trim();
 
   const primary = cleaned.split("|")[0].trim();
-  const withBrand = `${primary} | ${BRAND}`;
+  const fullBrand = `${primary} | ${BRAND}`;
+  if (fullBrand.length <= 60) return fullBrand;
 
-  if (withBrand.length <= 62) return withBrand;
+  const shortBrand = `${primary} | Katayayani`;
+  if (shortBrand.length <= 60) return shortBrand;
   if (primary.length <= 60) return primary;
 
   const cut = primary.slice(0, 57).replace(/\s+\S*$/, "");
+  return `${cut}…`;
+}
+
+function buildDescription(desc: string): string {
+  if (desc.length <= 158) return desc;
+  const cut = desc.slice(0, 155).replace(/\s+\S*$/, "");
   return `${cut}…`;
 }
 
@@ -50,23 +58,13 @@ export async function generateMetadata({
     ? getAbsoluteImageUrl(primaryImage.src)
     : `${SITE_URL}/og-image.jpg`;
 
+  const finalTitle = buildTitle(product.seo.title);
+  const finalDesc = buildDescription(product.seo.description);
+
   return {
-    title: { absolute: buildTitle(product.seo.title) },
-    description: product.seo.description,
-    keywords: [
-      ...product.seo.keywords,
-      `${product.brand} tractor fiber hood`,
-      `${product.brand} fiber chatri`,
-      `${product.brand} fiber hood price`,
-      `${product.brand} fiber hood price in india`,
-      "tractor fiber hood price",
-      "punjabi hood tractor",
-      "fiber chatri tractor price",
-      "buy fiber hood for tractor",
-      "tractor fiber hood manufacturer Meerut",
-      "tractor fiber hood online",
-      "fiber hood for tractor",
-    ],
+    title: { absolute: finalTitle },
+    description: finalDesc,
+    keywords: product.seo.keywords.slice(0, 12),
     alternates: {
       canonical: `${SITE_URL}/products/${slug}`,
     },
@@ -75,8 +73,8 @@ export async function generateMetadata({
       locale: "en_IN",
       siteName: "Katayayani Enterprises",
       url: `${SITE_URL}/products/${slug}`,
-      title: product.seo.title,
-      description: product.seo.description,
+      title: finalTitle,
+      description: finalDesc,
       images: product.images.slice(0, 4).map((img) => ({
         url: getAbsoluteImageUrl(img.src),
         width: img.width,
@@ -86,8 +84,8 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: product.seo.title,
-      description: product.seo.description,
+      title: finalTitle,
+      description: finalDesc,
       images: [imageUrl],
     },
   };

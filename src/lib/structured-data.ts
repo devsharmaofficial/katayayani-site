@@ -5,7 +5,25 @@ import { SITE_URL, getAbsoluteImageUrl } from "@/config/site";
 // ============================================================================
 
 import type { Product } from "@/types";
+import { testimonials, averageRating, reviewCount } from "@/lib/testimonials";
 
+const ORGANIZATION_REF = {
+  "@type": "Organization",
+  "@id": `${SITE_URL}/#organization`,
+  name: "Katayayani Enterprises",
+  vatID: "09BGDPS3254A1ZL",
+  url: SITE_URL,
+  telephone: "+91-9358273054",
+  image: `${SITE_URL}/katayayani-enterprises-logo.png`,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "30,9A, Tirupati Complex Wali Gali, Baghpat Road, Sabun Godam",
+    addressLocality: "Meerut",
+    addressRegion: "Uttar Pradesh",
+    postalCode: "250002",
+    addressCountry: "IN",
+  },
+};
 
 export function generateOrganizationSchema() {
   return {
@@ -19,7 +37,6 @@ export function generateOrganizationSchema() {
     email: "agroindustriesmeerut@gmail.com",
     vatID: "09BGDPS3254A1ZL",
     sameAs: [
-      "https://www.katayayanienterprises.com/",
       "https://www.indiamart.com/katayayanienterprises/",
       "https://youtube.com/@katayayanienterprises.meerut",
       "https://www.instagram.com/katayayani.enterprises/",
@@ -48,32 +65,72 @@ export function generateOrganizationSchema() {
 }
 
 export function generateProductSchema(product: Product) {
+  const verifiedReviews = testimonials
+    .filter((t) => t.rating >= 4 && t.text.length >= 15)
+    .slice(0, 3)
+    .map((t) => ({
+      "@type": "Review",
+      reviewRating: {
+        "@type": "Rating",
+        ratingValue: t.rating,
+        bestRating: 5,
+        worstRating: 1,
+      },
+      author: {
+        "@type": "Person",
+        name: t.name,
+      },
+      reviewBody: t.text,
+    }));
+
   return {
     "@context": "https://schema.org/",
     "@type": "Product",
     name: product.name,
+    alternateName: [
+      `${product.brand} fiber hood`,
+      `${product.brand} fiber chatri`,
+      `${product.brand} punjabi hood`,
+      `${product.brand} tractor fiber hood price`,
+    ],
     image: product.images.map((img) => getAbsoluteImageUrl(img.src)),
     description: product.description,
+    sku: product.slug,
+    mpn: product.slug,
+    material: "Fiber Reinforced Plastic (FRP) & Heavy-Duty Mild Steel",
+    color: product.colorVariants.map((c) => c.name),
     brand: {
       "@type": "Brand",
       name: product.brand,
     },
-    category: product.category,
+    manufacturer: ORGANIZATION_REF,
+    category: product.category || "Tractor Fiber Hoods",
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: averageRating,
+      reviewCount: reviewCount,
+      bestRating: 5,
+      worstRating: 1,
+    },
+    review: verifiedReviews,
     offers: {
-      "@type": "AggregateOffer",
-      offerCount: "1",
-      lowPrice: "14500",
-      highPrice: "19500",
+      "@type": "Offer",
+      price: "14500",
       priceCurrency: "INR",
+      priceValidUntil: "2027-12-31",
+      validFrom: "2025-01-01",
       availability: "https://schema.org/InStock",
+      itemCondition: "https://schema.org/NewCondition",
       url: `${SITE_URL}/products/${product.slug}`,
+      seller: ORGANIZATION_REF,
+      areaServed: "IN",
       hasMerchantReturnPolicy: {
         "@type": "MerchantReturnPolicy",
         applicableCountry: "IN",
         returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-        merchantReturnDays: 7,
-        returnMethod: "https://schema.org/ReturnInStore",
-        returnFees: "https://schema.org/FreeReturn",
+        merchantReturnDays: 2,
+        returnMethod: "https://schema.org/ReturnByMail",
+        returnFees: "https://schema.org/ReturnFeesCustomerResponsibility",
       },
       shippingDetails: {
         "@type": "OfferShippingDetails",
@@ -92,17 +149,24 @@ export function generateProductSchema(product: Product) {
             "@type": "QuantitativeValue",
             minValue: 1,
             maxValue: 3,
-            unitCode: "d",
+            unitCode: "DAY",
           },
           transitTime: {
             "@type": "QuantitativeValue",
-            minValue: 3,
-            maxValue: 7,
-            unitCode: "d",
+            minValue: 10,
+            maxValue: 12,
+            unitCode: "DAY",
           },
         },
       },
     },
+    additionalProperty: [
+      { "@type": "PropertyValue", name: "Material", value: "Heavy-Duty Fiber Hood (FRP)" },
+      { "@type": "PropertyValue", name: "Compatible Brand", value: product.brand },
+      ...(product.compatibleModels.length > 0
+        ? [{ "@type": "PropertyValue", name: "Compatible Models", value: product.compatibleModels.slice(0, 6).join(", ") }]
+        : []),
+    ],
   };
 }
 

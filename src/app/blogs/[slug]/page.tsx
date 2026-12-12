@@ -1,8 +1,5 @@
-"use client";
-
 import { SITE_URL, getAbsoluteImageUrl } from "@/config/site";
 import Image from "next/image";
-import { use } from "react";
 import { Calendar, Clock, ArrowLeft, Tag } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -11,37 +8,52 @@ import Footer from "@/components/layout/Footer";
 import FloatingActions from "@/components/layout/FloatingActions";
 import ScrollReveal from "@/components/motion/ScrollReveal";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
-import { getBlogBySlug } from "@/lib/blogs";
+import { getBlogBySlug, getBlogSlugs } from "@/lib/blogs";
+import { generateBreadcrumbSchema } from "@/lib/structured-data";
 import TractorPriceEstimator from "@/components/blog/TractorPriceEstimator";
 
-export default function BlogPostPage({
+export async function generateStaticParams() {
+  return getBlogSlugs().map((slug) => ({ slug }));
+}
+
+export default async function BlogPostPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  const { slug } = use(params);
+  const { slug } = await params;
   const blog = getBlogBySlug(slug);
 
   if (!blog) {
     notFound();
   }
 
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "Blogs", url: "/blogs" },
+    { name: blog.title, url: `/blogs/${blog.slug}` },
+  ]);
+
   return (
     <>
       <Navbar />
       
-      {/* Article JSON-LD Schema for Google SEO */}
+      {/* Article & Breadcrumb JSON-LD Schema for Google SEO */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Article",
+            mainEntityOfPage: {
+              "@type": "WebPage",
+              "@id": `${SITE_URL}/blogs/${blog.slug}`,
+            },
             headline: blog.seo.title,
             description: blog.seo.description,
             image: [getAbsoluteImageUrl(blog.image)],
-            datePublished: `${blog.publishedAt}T08:00:00+08:00`,
-            dateModified: `${blog.publishedAt}T08:00:00+08:00`,
+            datePublished: `${blog.publishedAt}T08:00:00+05:30`,
+            dateModified: `${blog.publishedAt}T08:00:00+05:30`,
             author: [{
                 "@type": "Organization",
                 name: blog.author,
@@ -57,6 +69,10 @@ export default function BlogPostPage({
             }
           }),
         }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
       {/* FAQPage JSON-LD Schema for Rich Snippets */}

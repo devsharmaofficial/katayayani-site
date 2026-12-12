@@ -118,7 +118,7 @@ export default function HomePage() {
             <span className="opacity-40 mx-2">•</span>
             <span className="text-[#ffc641]">Tractor Fiber Chatri</span>
             <span className="opacity-40 mx-2">•</span>
-            <span>Tractor Tractor Fiber Hood</span>
+            <span>Tractor Fiber Hood Price</span>
             <span className="opacity-40 mx-2">•</span>
             <span className="text-[#ffc641]">Tractor FRP Hood</span>
             <span className="opacity-40 mx-2">•</span>
