@@ -14,7 +14,11 @@ export const metadata: Metadata = {
     "buy fiber hood for tractor",
   ],
   alternates: {
-    canonical: `${SITE_URL}/enquiry`,
+    canonical: `${SITE_URL}/contact`,
+  },
+  robots: {
+    index: false,
+    follow: true,
   },
   openGraph: {
     type: "website",

@@ -298,6 +298,29 @@ export default function HomepageSEOContent() {
               <Link href="/products/john-deere-5050d-fiber-hood" className="bg-white border border-gray-200 text-[#012d1d] text-[13px] font-semibold px-4 py-2 rounded-full hover:border-[#012d1d] hover:bg-[#f8faf9] transition-all shadow-sm">John Deere 5050D Fiber Hood</Link>
               <Link href="/products/new-holland-3630-fiber-hood" className="bg-white border border-gray-200 text-[#012d1d] text-[13px] font-semibold px-4 py-2 rounded-full hover:border-[#012d1d] hover:bg-[#f8faf9] transition-all shadow-sm">New Holland 3630 Fiber Hood</Link>
               <Link href="/products/digitrac-ace-ford-tractor-fiber-hood" className="bg-white border border-gray-200 text-[#012d1d] text-[13px] font-semibold px-4 py-2 rounded-full hover:border-[#012d1d] hover:bg-[#f8faf9] transition-all shadow-sm">Digitrac &amp; ACE Fiber Hood</Link>
+              <Link href="/products/heavy-duty-double-pipe-tractor-punjabi-hood-fiber-roof-canopy" className="bg-white border border-gray-200 text-[#012d1d] text-[13px] font-semibold px-4 py-2 rounded-full hover:border-[#012d1d] hover:bg-[#f8faf9] transition-all shadow-sm">Double Pipe Punjabi Hood</Link>
+              <Link href="/products/swaraj-tractor-fiber-hood-with-fan-and-led-lights" className="bg-white border border-gray-200 text-[#012d1d] text-[13px] font-semibold px-4 py-2 rounded-full hover:border-[#012d1d] hover:bg-[#f8faf9] transition-all shadow-sm">Swaraj Fiber Hood with Fan &amp; LED</Link>
+              <Link href="/products/tractor-music-system-fiber-hood-dj-canopy-punjabi-chatri" className="bg-white border border-gray-200 text-[#012d1d] text-[13px] font-semibold px-4 py-2 rounded-full hover:border-[#012d1d] hover:bg-[#f8faf9] transition-all shadow-sm">Music System DJ Fiber Hood</Link>
+              <Link href="/products/universal-tractor-fiber-hood-roof-canopy-chatri-punjabi-hood" className="bg-white border border-gray-200 text-[#012d1d] text-[13px] font-semibold px-4 py-2 rounded-full hover:border-[#012d1d] hover:bg-[#f8faf9] transition-all shadow-sm">Universal Tractor Roof Canopy</Link>
+            </div>
+          </div>
+
+          {/* ── Price Guides & Installation Articles (Direct 1-click links for Googlebot) ── */}
+          <div className="mb-14">
+            <h2 className="text-[18px] md:text-[22px] font-black text-[#012d1d] text-center mb-2">
+              Tractor Fiber Hood Price Lists, Comparisons &amp; Fitting Guides
+            </h2>
+            <p className="text-center text-[13px] text-gray-500 mb-6">
+              Read detailed buyer guides from our Meerut factory team
+            </p>
+            <div className="flex flex-wrap justify-center gap-3 max-w-[1000px] mx-auto">
+              <Link href="/blogs" className="bg-[#012d1d] text-white text-[13px] font-semibold px-4 py-2 rounded-full hover:bg-[#104e33] transition-all shadow-sm">All Tractor Hood Guides</Link>
+              <Link href="/blogs/punjabi-tractor-hood-price-vs-fiber-chatri-india-guide" className="bg-white border border-gray-200 text-[#012d1d] text-[13px] font-semibold px-4 py-2 rounded-full hover:border-[#012d1d] hover:bg-[#f8faf9] transition-all shadow-sm">Punjabi Hood vs Fiber Chatri Guide</Link>
+              <Link href="/blogs/how-to-install-fiber-hood-on-tractor" className="bg-white border border-gray-200 text-[#012d1d] text-[13px] font-semibold px-4 py-2 rounded-full hover:border-[#012d1d] hover:bg-[#f8faf9] transition-all shadow-sm">How to Install Tractor Fiber Hood</Link>
+              <Link href="/blogs/tractor-u-pipe-fiber-hood-accessories-fan-repair-guide" className="bg-white border border-gray-200 text-[#012d1d] text-[13px] font-semibold px-4 py-2 rounded-full hover:border-[#012d1d] hover:bg-[#f8faf9] transition-all shadow-sm">U-Pipe, Fan &amp; Repair Guide</Link>
+              <Link href="/blogs/massey-241-farmtrac-eicher-new-holland-3630-fiber-hood-price" className="bg-white border border-gray-200 text-[#012d1d] text-[13px] font-semibold px-4 py-2 rounded-full hover:border-[#012d1d] hover:bg-[#f8faf9] transition-all shadow-sm">Massey 241, NH 3630 &amp; JD Price List</Link>
+              <Link href="/blogs/tractor-fiber-hood-prices-in-india-andhra-pradesh-tamil-nadu-karnataka" className="bg-white border border-gray-200 text-[#012d1d] text-[13px] font-semibold px-4 py-2 rounded-full hover:border-[#012d1d] hover:bg-[#f8faf9] transition-all shadow-sm">AP, TN &amp; Karnataka Hood Prices</Link>
+              <Link href="/blogs/best-tractor-fiber-hood-manufacturer-in-meerut-india-price-list" className="bg-white border border-gray-200 text-[#012d1d] text-[13px] font-semibold px-4 py-2 rounded-full hover:border-[#012d1d] hover:bg-[#f8faf9] transition-all shadow-sm">Meerut Factory 2026 Price List</Link>
             </div>
           </div>
 

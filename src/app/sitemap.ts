@@ -50,42 +50,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
-    {
-      url: `${SITE_URL}/enquiry`,
-      lastModified: SITE_UPDATED,
-      changeFrequency: "monthly",
-      priority: 0.65,
-    },
-    {
-      url: `${SITE_URL}/terms-and-conditions`,
-      lastModified: SITE_UPDATED,
-      changeFrequency: "monthly",
-      priority: 0.3,
-    },
-    {
-      url: `${SITE_URL}/privacy-policy`,
-      lastModified: SITE_UPDATED,
-      changeFrequency: "monthly",
-      priority: 0.3,
-    },
-    {
-      url: `${SITE_URL}/return-policy`,
-      lastModified: SITE_UPDATED,
-      changeFrequency: "monthly",
-      priority: 0.3,
-    },
-    {
-      url: `${SITE_URL}/refund-policy`,
-      lastModified: SITE_UPDATED,
-      changeFrequency: "monthly",
-      priority: 0.3,
-    },
-    {
-      url: `${SITE_URL}/shipping-policy`,
-      lastModified: SITE_UPDATED,
-      changeFrequency: "monthly",
-      priority: 0.3,
-    },
   ];
 
   // ── Product Routes (auto-discovers every product + image sitemap) ─────
