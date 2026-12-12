@@ -258,6 +258,7 @@ export default function ProductDetailClient({
                             title={`${product.name} Instagram Reel`}
                             frameBorder="0"
                             scrolling="no"
+                            sandbox="allow-scripts allow-same-origin allow-presentation"
                             allowFullScreen
                             className="w-full max-w-[380px] h-full bg-white rounded-lg border-0"
                           />
@@ -363,11 +364,6 @@ export default function ProductDetailClient({
                                className="object-cover opacity-60"
                                sizes="80px"
                              />
-                             {media.data.url?.includes("/shorts/") && (
-                               <span className="absolute top-1 left-1 px-1 py-0.5 rounded bg-gradient-to-r from-[#f09433] via-[#c13584] to-[#bc1888] text-[8px] font-black text-white tracking-wide">
-                                 REEL
-                               </span>
-                             )}
                              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                                <svg className="w-8 h-8 text-white drop-shadow-md" fill="currentColor" viewBox="0 0 24 24">
                                  <path d="M8 5v14l11-7z" />
@@ -1026,6 +1022,7 @@ export default function ProductDetailClient({
                         title={`${product.name} Instagram Reel`}
                         frameBorder="0"
                         scrolling="no"
+                        sandbox="allow-scripts allow-same-origin allow-presentation"
                         allowFullScreen
                         className="w-full h-[80vh] max-h-[680px] rounded-2xl bg-white border-0"
                       />
