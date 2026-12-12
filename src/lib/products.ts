@@ -2275,30 +2275,55 @@ const products: Product[] = [
 // Repository Functions — CMS-ready pattern
 // ============================================================================
 
+const KATAYAYANI_INSTAGRAM_REELS = [
+  "https://www.instagram.com/reel/DbsKeEUB73O/",
+  "https://www.instagram.com/reel/DbP0c0bBdcZ/",
+  "https://www.instagram.com/reel/DbP1VJ_hLbN/",
+  "https://www.instagram.com/reel/DblnpQQhbOV/",
+  "https://www.instagram.com/reel/DblTKvyhXuj/",
+  "https://www.instagram.com/reel/DbP04gcBKGt/",
+  "https://www.instagram.com/reel/DafnacEhlnu/",
+  "https://www.instagram.com/reel/DbPzywnBs0f/",
+  "https://www.instagram.com/reel/DafmBMVhVBs/",
+  "https://www.instagram.com/reel/DaizqZkRhB4/",
+  "https://www.instagram.com/reel/Dbv_SG5hyOB/",
+];
+
+function withProductReels(product: Product, idx: number): Product {
+  const total = KATAYAYANI_INSTAGRAM_REELS.length;
+  const firstReel = KATAYAYANI_INSTAGRAM_REELS[(idx * 3) % total];
+  const secondReel = KATAYAYANI_INSTAGRAM_REELS[(idx * 3 + 5) % total];
+  const existing = product.videos || [];
+  const merged = Array.from(new Set([...existing, firstReel, secondReel]));
+  return { ...product, videos: merged };
+}
+
+const enrichedProducts: Product[] = products.map((p, idx) => withProductReels(p, idx));
+
 export function getAllProducts(): Product[] {
-  return products;
+  return enrichedProducts;
 }
 
 export function getProductBySlug(slug: string): Product | undefined {
-  return products.find((p) => p.slug === slug);
+  return enrichedProducts.find((p) => p.slug === slug);
 }
 
 export function getProductsByBrand(brandSlug: string): Product[] {
-  return products.filter((p) => p.brandSlug === brandSlug);
+  return enrichedProducts.filter((p) => p.brandSlug === brandSlug);
 }
 
 export function getProductsByColor(colorSlug: string): Product[] {
-  return products.filter((p) =>
+  return enrichedProducts.filter((p) =>
     p.colorVariants.some((c) => c.slug === colorSlug)
   );
 }
 
 export function getFeaturedProducts(): Product[] {
-  return products.filter((p) => p.isFeatured);
+  return enrichedProducts.filter((p) => p.isFeatured);
 }
 
 export function getNewProducts(): Product[] {
-  return products.filter((p) => p.isNew);
+  return enrichedProducts.filter((p) => p.isNew);
 }
 
 export function getRelatedProducts(
@@ -2306,24 +2331,24 @@ export function getRelatedProducts(
   limit: number = 3
 ): Product[] {
   const current = getProductBySlug(currentSlug);
-  if (!current) return products.slice(0, limit);
+  if (!current) return enrichedProducts.slice(0, limit);
 
   // Prefer same brand, then same category
-  const sameBrand = products
+  const sameBrand = enrichedProducts
     .filter((p) => p.brandSlug === current.brandSlug && p.slug !== currentSlug);
-  const others = products
+  const others = enrichedProducts
     .filter((p) => p.brandSlug !== current.brandSlug && p.slug !== currentSlug);
 
   return [...sameBrand, ...others].slice(0, limit);
 }
 
 export function getProductSlugs(): string[] {
-  return products.map((p) => p.slug);
+  return enrichedProducts.map((p) => p.slug);
 }
 
 export function getAllColors(): { name: string; hex: string; slug: string }[] {
   const colorsMap = new Map<string, { name: string; hex: string; slug: string }>();
-  products.forEach((p) =>
+  enrichedProducts.forEach((p) =>
     p.colorVariants.forEach((c) => {
       if (!colorsMap.has(c.slug)) colorsMap.set(c.slug, c);
     })
@@ -2333,7 +2358,7 @@ export function getAllColors(): { name: string; hex: string; slug: string }[] {
 
 export function searchProducts(query: string): Product[] {
   const lower = query.toLowerCase();
-  return products.filter(
+  return enrichedProducts.filter(
     (p) =>
       p.name.toLowerCase().includes(lower) ||
       p.brand.toLowerCase().includes(lower) ||

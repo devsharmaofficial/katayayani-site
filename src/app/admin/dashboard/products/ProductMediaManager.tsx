@@ -55,6 +55,11 @@ function extractYouTubeId(url: string): string | null {
   return null;
 }
 
+function extractInstagramReelId(url: string): string | null {
+  const match = url.match(/instagram\.com\/(?:reel|reels|p)\/([A-Za-z0-9_-]+)/i);
+  return match ? match[1] : null;
+}
+
 export default function ProductMediaManager({
   initialProducts,
   blobConfigured,
@@ -746,7 +751,7 @@ export default function ProductMediaManager({
                           Product Videos ({videoItems.length})
                         </h4>
                         <p className="text-xs text-gray-500">
-                          Upload MP4/WebM/MOV files directly or add YouTube / YouTube Shorts links.
+                          Upload MP4/WebM/MOV files directly or add YouTube, Shorts, or Instagram Reel links.
                         </p>
                       </div>
                       <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#012d1d] hover:bg-[#024a30] text-white text-sm font-bold cursor-pointer transition-colors shrink-0">
@@ -770,7 +775,7 @@ export default function ProductMediaManager({
                         type="url"
                         value={videoUrlInput}
                         onChange={(e) => setVideoUrlInput(e.target.value)}
-                        placeholder="Paste YouTube, YouTube Shorts, or direct MP4 URL..."
+                        placeholder="Paste YouTube, YouTube Shorts, Instagram Reel, or MP4 URL..."
                         className="flex-1 px-3 py-2 text-sm bg-white border border-gray-200 rounded-lg outline-none focus:ring-2 focus:ring-emerald-600"
                       />
                       <button
@@ -791,18 +796,23 @@ export default function ProductMediaManager({
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         {videoItems.map((vid, idx) => {
                           const ytId = extractYouTubeId(vid.url);
+                          const instaId = extractInstagramReelId(vid.url);
                           return (
                             <div
                               key={vid.id}
                               className="rounded-xl border border-gray-200 p-3 flex items-center gap-3 bg-white"
                             >
-                              <div className="w-28 aspect-video rounded-lg overflow-hidden bg-black shrink-0 relative">
+                              <div className="w-28 aspect-video rounded-lg overflow-hidden bg-black shrink-0 relative flex items-center justify-center">
                                 {ytId ? (
                                   <img
                                     src={`https://img.youtube.com/vi/${ytId}/hqdefault.jpg`}
                                     alt={vid.alt}
                                     className="w-full h-full object-cover"
                                   />
+                                ) : instaId ? (
+                                  <span className="text-xs font-black text-white bg-gradient-to-tr from-[#f09433] via-[#c13584] to-[#bc1888] w-full h-full flex items-center justify-center">
+                                    IG REEL
+                                  </span>
                                 ) : (
                                   <video
                                     src={vid.url}
@@ -815,7 +825,7 @@ export default function ProductMediaManager({
 
                               <div className="min-w-0 flex-1 space-y-1">
                                 <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-gray-100 text-gray-700">
-                                  {ytId ? "YouTube" : "Uploaded Video"}
+                                  {ytId ? "YouTube" : instaId ? "Instagram Reel" : "Uploaded Video"}
                                 </span>
                                 <p className="text-xs font-medium text-gray-700 truncate">
                                   {vid.url}

@@ -44,6 +44,25 @@ interface ProductDetailClientProps {
   reviewCount: number;
 }
 
+const LOCAL_INSTAGRAM_THUMBNAILS = new Set([
+  "DafmBMVhVBs",
+  "DafnacEhlnu",
+  "DaizqZkRhB4",
+  "DbP04gcBKGt",
+  "DbP0c0bBdcZ",
+  "DbP1VJ_hLbN",
+  "DbPzywnBs0f",
+  "DblTKvyhXuj",
+  "DblnpQQhbOV",
+  "DbsKeEUB73O",
+  "Dbv_SG5hyOB",
+]);
+
+function extractInstagramReelId(url: string): string | null {
+  const match = url.match(/instagram\.com\/(?:reel|reels|p)\/([A-Za-z0-9_-]+)/i);
+  return match ? match[1] : null;
+}
+
 function isExternalUnconfiguredHost(src: string): boolean {
   return (
     src.startsWith("http") &&
@@ -77,8 +96,21 @@ export default function ProductDetailClient({
       } else if (url.includes("youtu.be/")) {
         videoId = url.split("youtu.be/")[1].split("?")[0];
       }
+      const instaId = extractInstagramReelId(url);
       if (videoId) {
         media.push({ type: 'video', data: { kind: 'youtube', url, videoId } });
+      } else if (instaId) {
+        media.push({
+          type: 'video',
+          data: {
+            kind: 'instagram',
+            url,
+            reelId: instaId,
+            thumb: LOCAL_INSTAGRAM_THUMBNAILS.has(instaId)
+              ? `/instagram/${instaId}.jpg`
+              : null,
+          },
+        });
       } else if (url) {
         media.push({ type: 'video', data: { kind: 'direct', url } });
       }
@@ -218,6 +250,18 @@ export default function ProductDetailClient({
                           allowFullScreen
                           className="w-full h-full"
                         ></iframe>
+                      ) : allMedia[selectedImage]?.data.kind === 'instagram' ? (
+                        <div className="w-full h-full flex items-center justify-center bg-black">
+                          <iframe
+                            key={allMedia[selectedImage]?.data.reelId}
+                            src={`https://www.instagram.com/reel/${allMedia[selectedImage]?.data.reelId}/embed/`}
+                            title={`${product.name} Instagram Reel`}
+                            frameBorder="0"
+                            scrolling="no"
+                            allowFullScreen
+                            className="w-full max-w-[380px] h-full bg-white rounded-lg border-0"
+                          />
+                        </div>
                       ) : (
                         <video
                           key={allMedia[selectedImage]?.data.url}
@@ -324,6 +368,26 @@ export default function ProductDetailClient({
                                  <path d="M8 5v14l11-7z" />
                                </svg>
                              </div>
+                          </div>
+                        ) : media.data.kind === 'instagram' ? (
+                          <div className="w-full h-full relative group flex items-center justify-center bg-gradient-to-tr from-[#f09433] via-[#c13584] to-[#bc1888]">
+                            {media.data.thumb && (
+                              <Image
+                                src={media.data.thumb}
+                                alt={`${product.name} Reel`}
+                                fill
+                                className="object-cover opacity-80"
+                                sizes="80px"
+                              />
+                            )}
+                            <span className="absolute top-1 left-1 px-1 py-0.5 rounded bg-black/70 text-[8px] font-black text-white tracking-wide">
+                              REEL
+                            </span>
+                            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                              <svg className="w-7 h-7 text-white drop-shadow-md" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M8 5v14l11-7z" />
+                              </svg>
+                            </div>
                           </div>
                         ) : (
                           <div className="w-full h-full relative group flex items-center justify-center bg-slate-900">
@@ -949,6 +1013,17 @@ export default function ProductDetailClient({
                         allowFullScreen
                         className="w-full aspect-video"
                       ></iframe>
+                    </div>
+                  ) : allMedia[selectedImage]?.data.kind === 'instagram' ? (
+                    <div className="w-full h-full max-w-[420px] mx-auto flex items-center justify-center">
+                      <iframe
+                        src={`https://www.instagram.com/reel/${allMedia[selectedImage]?.data.reelId}/embed/`}
+                        title={`${product.name} Instagram Reel`}
+                        frameBorder="0"
+                        scrolling="no"
+                        allowFullScreen
+                        className="w-full h-[80vh] max-h-[680px] rounded-2xl bg-white border-0"
+                      />
                     </div>
                   ) : (
                     <div className="w-full h-full max-w-4xl mx-auto flex items-center justify-center">
