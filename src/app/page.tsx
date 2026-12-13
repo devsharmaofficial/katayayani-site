@@ -43,6 +43,20 @@ export const revalidate = 60;
 
 export default async function HomePage() {
   const allProducts = await getAllProductsWithLiveMedia();
+  const topShowcaseSlugs = [
+    "punjabi-tractor-hood",
+    "swaraj-744-fiber-hood",
+    "mahindra-frp-canopy",
+    "sonalika-di-750-fiber-hood",
+    "tractor-fiber-chatri",
+    "massey-241-fiber-hood",
+    "john-deere-5050d-fiber-hood",
+    "new-holland-3630-fiber-hood",
+  ];
+  const showcaseProducts = topShowcaseSlugs
+    .map((slug) => allProducts.find((p) => p.slug === slug))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
+  const sliderProducts = showcaseProducts.length > 0 ? showcaseProducts : allProducts.slice(0, 8);
   const brands = getAllBrands();
   return (
     <>
@@ -57,10 +71,10 @@ export default async function HomePage() {
                 Factory-Direct Manufacturer &bull; Meerut, Uttar Pradesh
               </div>
               <h1 className="text-[30px] sm:text-[42px] md:text-[52px] lg:text-[58px] font-black text-[#012d1d] tracking-tight leading-[1.1] mb-4">
-                Tractor Fiber Hood Price &amp; Punjabi Hood Manufacturer
+                India&apos;s #1 Tractor Fiber Hood &amp; Punjabi Hood Manufacturer
               </h1>
               <p className="text-[15px] sm:text-[17px] md:text-[19px] text-gray-700 font-medium max-w-[820px] mx-auto leading-relaxed mb-6">
-                India&apos;s #1 factory manufacturer of heavy-duty FRP <strong className="text-[#012d1d]">tractor fiber hood</strong>, <strong className="text-[#012d1d]">punjabi hood</strong>, and <strong className="text-[#012d1d]">fiber chatri</strong>. Precision custom fitment for Swaraj 744/855, Mahindra, Sonalika, Massey &amp; all tractor brands at best direct factory rates with safe all-India home delivery.
+                Direct from our Meerut factory: heavy-duty FRP <strong className="text-[#012d1d]">tractor fiber hoods</strong>, <strong className="text-[#012d1d]">punjabi hoods</strong>, and <strong className="text-[#012d1d]">fiber chatris</strong> engineered for zero vibration across all Indian tractor brands with safe pan-India delivery.
               </p>
 
               {/* Quick Action CTAs */}
@@ -200,7 +214,7 @@ export default async function HomePage() {
               durationOnHover={120}
               className="py-4"
             >
-              {allProducts.slice(0, 8).map((product, idx) => (
+              {sliderProducts.map((product, idx) => (
                 <div
                   key={product.id}
                   className="w-[290px] min-[375px]:w-[320px] sm:w-[350px] md:w-[370px] shrink-0"

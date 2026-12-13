@@ -424,10 +424,13 @@ export default function ProductDetailClient({
             <div className="w-full max-w-full min-w-0">
               <ScrollReveal direction="right">
                 <div className="lg:sticky lg:top-[104px]">
-                  {/* Product Name */}
+                  {/* Product Name & Direct Value Subtitle */}
                   <h1 className="text-2xl sm:text-3xl lg:text-headline-md font-bold text-on-surface mb-[8px] break-words">
                     {product.name}
                   </h1>
+                  <p className="text-sm sm:text-[15px] text-gray-600 leading-relaxed mb-3">
+                    {product.shortDescription}
+                  </p>
 
                   {/* Trust Badge & Rating */}
                   <div className="flex flex-col gap-3 mb-[24px] w-full max-w-full">

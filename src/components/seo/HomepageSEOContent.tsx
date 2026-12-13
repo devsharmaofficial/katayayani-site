@@ -4,106 +4,117 @@ import Link from "next/link";
 import { ChevronDown, ChevronUp, Phone, MessageCircle, MapPin, Truck, Award } from "lucide-react";
 import { useState } from "react";
 
-// ─── FAQ DATA — Targeting Every Tier 1 Keyword (English Only) ───────────────
+// ─── FAQ DATA — Manufacturer, Delivery, Material & Wholesale Info Only (Zero Brand/Model Cannibalization) ─
 const faqData = [
   {
-    question: "What is the price of a tractor fiber hood in India?",
+    question: "How does Katayayani Enterprises manufacture tractor fiber hoods?",
     answer:
-      "Tractor fiber hood price at Katayayani Enterprises starts from a competitive factory-direct rate depending on the brand and model. We offer the best price on punjabi tractor hoods, fiber chatri, and tractor fiber hoods for Swaraj, Mahindra, Sonalika, Eicher, New Holland, Massey Ferguson, Farmtrac and all other brands. Call us at +91-9358273054 for an exact quote.",
+      "Every canopy at Katayayani Enterprises in Meerut is hand-laid using virgin isophthalic resin, multi-axial fiberglass matting, UV-stabilized automotive PU gelcoat, and heavy-gauge mild-steel U-pipe pillars with anti-vibration rubber bushes.",
   },
   {
-    question: "What is the price of Swaraj 744 fiber hood?",
+    question: "What is the difference between a tractor fiber hood, punjabi hood, and fiber chatri?",
     answer:
-      "Katayayani Enterprises offers the best price for Swaraj 744 fiber hood and Swaraj 855 fiber hood. Our Swaraj tractor fiber hood is precision-molded for a perfect fit on Swaraj 744 FE, 744 XT, 855 FE, 855 XM and all Swaraj series models. Call +91-9358273054 or WhatsApp for the latest Swaraj fiber hood price.",
+      "All three refer to rigid FRP (Fiber Reinforced Plastic) tractor roof canopies. A Punjabi hood features heavy-duty double U-pipe styling popular for heavy haulage, while a fiber chatri often features an insulated down-ceiling inner roof finish.",
   },
   {
-    question: "What is the Mahindra tractor fiber hood price?",
+    question: "Is home delivery available across India?",
     answer:
-      "Katayayani Enterprises manufactures Mahindra tractor fiber hood (fiber chatri) at the best factory price. Our Mahindra fiber hood fits Mahindra 575 DI, 475 DI, Arjun Novo, Yuvo, Oja and all Mahindra models. It features an integrated heat shield that reduces cabin temperature by up to 15°C. Contact us at +91-9358273054 for Mahindra tractor fiber hood price.",
+      "Yes! Katayayani Enterprises dispatches directly from Meerut within 1–3 business days to Punjab, Haryana, UP, Gujarat, Maharashtra, Rajasthan, MP, AP, Telangana, Karnataka, Tamil Nadu, and all other states (Express 3–5 business days, Standard 10–12 business days).",
   },
   {
-    question: "What is the Sonalika tractor fiber hood price?",
+    question: "Do these canopies require welding or cutting during installation?",
     answer:
-      "Our Sonalika tractor fiber hood (fiber chatri) is available at the best price in India. It fits Sonalika DI 750 III, Tiger 50, Tiger 55, DI 60 and all Sonalika series. Katayayani Enterprises provides home delivery across India. Call +91-9358273054 for the current Sonalika fiber hood price.",
+      "No. Every hood ships as a complete bolt-on kit with custom fender mounting brackets (chimtas), heavy MS U-pipes, rubber damping pads, and interlocking hardware, backed by video call support if needed.",
   },
   {
-    question: "What is a Punjabi tractor hood (Punjabi hood)?",
+    question: "Where is the Katayayani Enterprises factory located?",
     answer:
-      "Punjabi tractor hood (also known as punjabi hood or fiber chatri) is an FRP (Fiber Reinforced Plastic) roof cover for tractors that protects the operator from intense sun, heavy rain, and high winds. Katayayani Enterprises in Meerut, UP is India's #1 manufacturer of punjabi tractor hoods for all major brands — Mahindra, Swaraj, Sonalika, Eicher, New Holland, Massey Ferguson, and Farmtrac.",
-  },
-  {
-    question: "Is home delivery available for tractor fiber hood?",
-    answer:
-      "Yes! Katayayani Enterprises delivers tractor fiber hood (punjabi hood / fiber chatri) to any state in India — Punjab, Haryana, Uttar Pradesh, Gujarat, Maharashtra, Rajasthan, Madhya Pradesh, and all other states. Orders process in 1–3 business days, with Express delivery in 3–5 business days and Standard transport delivery in 10–12 business days. Order online via WhatsApp or call +91-9358273054.",
-  },
-
-  {
-    question: "What are the Eicher, Farmtrac, and New Holland tractor fiber hood prices?",
-    answer:
-      "Katayayani Enterprises manufactures fiber hoods for Eicher (Eicher 380, 485, 551), Farmtrac (Farmtrac 60, 45, 6055), and New Holland (New Holland 3630 TX, 5620 TX Plus) at competitive prices. Each fiber chatri is custom-fit for the specific model with all-weather protection. Call +91-9358273054 for the best price.",
-  },
-  {
-    question: "What is the difference between fiber hood and fiber chatri?",
-    answer:
-      "Fiber hood and fiber chatri are two names for the same product — both refer to an FRP (Fiber Reinforced Plastic) tractor roof canopy. It is also known as a punjabi hood or tractor chatri. Katayayani Enterprises manufactures all types of fiber hood / fiber chatri for all major tractor brands at the best factory price in India.",
-  },
-  {
-    question: "Where is Katayayani Enterprises located?",
-    answer:
-      "Katayayani Enterprises is located at: 30,9A, Tirupati Complex Wali Gali, Baghpat Road, Sabun Godam, Meerut, Uttar Pradesh — 250002, India. We are India's #1 tractor fiber hood manufacturer. For factory visits, bulk orders, or dealer inquiries, call: +91-9358273054 or WhatsApp us.",
+      "Our manufacturing unit is at 30,9A, Tirupati Complex Wali Gali, Baghpat Road, Sabun Godam, Meerut, Uttar Pradesh — 250002, India (GSTIN: 09BGDPS3254A1ZL, IEC: BGDPS3254A). Call +91-9358273054 for factory visits or wholesale dealer rates.",
   },
 ];
 
-// ─── BRAND MODEL DATA ─────────────────────────────────────────────────────────
+// ─── BRAND MODEL DATA (Direct links to exact model product pages) ─────────────
 const brandModels = [
   {
     brand: "Swaraj",
-    keyword: "Swaraj Tractor Fiber Hood",
+    keyword: "Swaraj Fiber Hoods",
     slug: "swaraj-frp-canopy",
-    models: ["Swaraj 744 FE", "Swaraj 855 FE", "Swaraj 963 FE", "Swaraj 735 FE"],
+    models: [
+      { label: "Swaraj 744 FE", href: "/products/swaraj-744-fiber-hood" },
+      { label: "Swaraj 855 FE", href: "/products/swaraj-855-fiber-hood" },
+      { label: "Swaraj Fan & LED Hood", href: "/products/swaraj-tractor-fiber-hood-with-fan-and-led-lights" },
+      { label: "All Swaraj Models", href: "/products/swaraj-frp-canopy" },
+    ],
   },
   {
     brand: "Mahindra",
-    keyword: "Mahindra Tractor Fiber Hood",
+    keyword: "Mahindra Fiber Hoods",
     slug: "mahindra-frp-canopy",
-    models: ["Mahindra 575 DI", "Mahindra 475 DI", "Mahindra Arjun Novo", "Mahindra 275 DI"],
+    models: [
+      { label: "Mahindra 575 DI", href: "/products/mahindra-575-fiber-hood" },
+      { label: "Mahindra 475 DI", href: "/products/mahindra-475-fiber-hood" },
+      { label: "Mahindra 275 DI", href: "/products/mahindra-275-fiber-hood" },
+      { label: "Mahindra Arjun Novo", href: "/products/mahindra-arjun-novo-fiber-hood" },
+    ],
   },
   {
     brand: "Sonalika",
-    keyword: "Sonalika Tractor Fiber Hood",
+    keyword: "Sonalika Fiber Hoods",
     slug: "sonalika-frp-canopy",
-    models: ["Sonalika DI 750 III", "Sonalika Tiger 50", "Sonalika Tiger 55", "Sonalika DI 60"],
-  },
-
-  {
-    brand: "Eicher",
-    keyword: "Eicher Tractor Fiber Hood",
-    slug: "eicher-frp-canopy",
-    models: ["Eicher 380", "Eicher 485", "Eicher 551", "Eicher 333"],
-  },
-  {
-    brand: "New Holland",
-    keyword: "New Holland Tractor Fiber Hood",
-    slug: "new-holland-frp-canopy",
-    models: ["New Holland 3630 TX", "New Holland 5620 TX Plus", "New Holland 3230 NX"],
+    models: [
+      { label: "Sonalika DI 750 III", href: "/products/sonalika-di-750-fiber-hood" },
+      { label: "Sonalika Tiger 50/55", href: "/products/sonalika-tiger-fiber-hood" },
+      { label: "All Sonalika Models", href: "/products/sonalika-frp-canopy" },
+    ],
   },
   {
     brand: "Massey Ferguson",
-    keyword: "Massey Ferguson Tractor Fiber Hood",
+    keyword: "Massey Fiber Hoods",
     slug: "massey-ferguson-frp-canopy",
-    models: ["Massey 1035 DI", "Massey 241 DI", "Massey 7250 PowerUp"],
-  },
-  {
-    brand: "Farmtrac",
-    keyword: "Farmtrac Tractor Fiber Hood",
-    slug: "farmtrac-frp-canopy",
-    models: ["Farmtrac 60", "Farmtrac 45", "Farmtrac 6055", "Farmtrac 50"],
+    models: [
+      { label: "Massey 241 DI", href: "/products/massey-241-fiber-hood" },
+      { label: "Massey 1035 DI", href: "/products/massey-1035-fiber-hood" },
+      { label: "All Massey Models", href: "/products/massey-ferguson-frp-canopy" },
+    ],
   },
   {
     brand: "John Deere",
-    keyword: "John Deere Fiber Hood",
+    keyword: "John Deere Fiber Hoods",
     slug: "john-deere-frp-canopy",
-    models: ["John Deere 5050D", "John Deere 5310", "John Deere 5045D", "John Deere 5210"],
+    models: [
+      { label: "John Deere 5050D", href: "/products/john-deere-5050d-fiber-hood" },
+      { label: "John Deere 5310", href: "/products/john-deere-5310-fiber-hood" },
+      { label: "All John Deere Models", href: "/products/john-deere-frp-canopy" },
+    ],
+  },
+  {
+    brand: "New Holland",
+    keyword: "New Holland Fiber Hoods",
+    slug: "new-holland-frp-canopy",
+    models: [
+      { label: "New Holland 3630 TX", href: "/products/new-holland-3630-fiber-hood" },
+      { label: "All New Holland Models", href: "/products/new-holland-frp-canopy" },
+    ],
+  },
+  {
+    brand: "Eicher",
+    keyword: "Eicher Fiber Hoods",
+    slug: "eicher-frp-canopy",
+    models: [
+      { label: "Eicher 380 / 485", href: "/products/eicher-380-fiber-hood" },
+      { label: "All Eicher Models", href: "/products/eicher-frp-canopy" },
+    ],
+  },
+  {
+    brand: "Farmtrac & More",
+    keyword: "Multi-Brand Fiber Hoods",
+    slug: "farmtrac-frp-canopy",
+    models: [
+      { label: "Farmtrac 60 / 45", href: "/products/farmtrac-frp-canopy" },
+      { label: "Digitrac, ACE & Ford", href: "/products/digitrac-ace-ford-tractor-fiber-hood" },
+      { label: "Powertrac Canopies", href: "/products/powertrac-frp-canopy" },
+      { label: "Solis & Deutz Fahr", href: "/products/solis-frp-canopy" },
+    ],
   },
 ];
 
@@ -168,16 +179,13 @@ export default function HomepageSEOContent() {
               India's #1 Tractor Fiber Hood Manufacturer
             </div>
             <h2 className="text-[28px] md:text-[38px] font-black text-[#012d1d] leading-tight mb-4">
-              Tractor Fiber Hood Price Guide &amp; Technical Specifications
+              Factory-Direct FRP Canopies Engineered in Meerut
             </h2>
             <p className="text-[24px] md:text-[20px] font-semibold text-[#795900] mb-5">
-              Punjabi Hood · Fiber Chatri · All Brands
+              Heavy-Duty Fiberglass · Custom Model Brackets · Pan-India Dispatch
             </p>
             <p className="text-[15px] text-gray-600 leading-relaxed">
-              <strong>Katayayani Enterprises</strong>, Meerut (UP) — factory-direct{" "}
-              <strong>tractor fiber hood</strong> for <strong>Mahindra, Swaraj 744/855,
-              Sonalika, Eicher, New Holland, Massey Ferguson</strong> and all
-              other brands. Best price guaranteed. Home delivery all over India.
+              <strong>Katayayani Enterprises</strong> (Baghpat Road, Meerut UP) designs and fabricates UV-coated FRP tractor roofs, mounting U-pipes, and accessories in-house. Select your exact tractor brand or model below to view dedicated specs, photos, and factory pricing.
             </p>
             {/* CTA row */}
             <div className="flex flex-col sm:flex-row gap-3 justify-center mt-7">
@@ -216,66 +224,60 @@ export default function HomepageSEOContent() {
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               {brandModels.map((b) => (
-                <Link
+                <div
                   key={b.slug}
-                  href={`/products/${b.slug}`}
-                  className="group block bg-white border border-gray-100 rounded-xl p-4 hover:border-[#012d1d]/25 hover:shadow-md transition-all duration-200"
+                  className="bg-white border border-gray-100 rounded-xl p-4 hover:border-[#012d1d]/25 hover:shadow-md transition-all duration-200 flex flex-col justify-between"
                 >
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#795900] mb-1.5 leading-tight">
-                    {b.keyword}
+                  <div>
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#795900] mb-1.5 leading-tight">
+                      {b.keyword}
+                    </div>
+                    <Link
+                      href={`/products/${b.slug}`}
+                      className="block text-[15px] font-black text-[#012d1d] mb-2.5 hover:text-[#104e33] transition-colors leading-tight"
+                    >
+                      {b.brand} Fiber Hood
+                    </Link>
+                    <ul className="space-y-1.5 mb-3">
+                      {b.models.map((m) => (
+                        <li key={m.href} className="text-[12px] flex items-center gap-1.5">
+                          <span className="w-1 h-1 rounded-full bg-[#795900] shrink-0" />
+                          <Link
+                            href={m.href}
+                            className="text-gray-600 hover:text-[#012d1d] hover:underline font-medium"
+                          >
+                            {m.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <div className="text-[15px] font-black text-[#012d1d] mb-2.5 group-hover:text-[#104e33] transition-colors leading-tight">
-                    {b.brand} Fiber Hood
-                  </div>
-                  <ul className="space-y-1 mb-3">
-                    {b.models.map((m) => (
-                      <li key={m} className="text-[11px] text-gray-500 flex items-center gap-1.5">
-                        <span className="w-1 h-1 rounded-full bg-[#795900] shrink-0" />
-                        {m}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="text-[11px] font-bold text-[#795900] group-hover:text-[#012d1d] transition-colors">
-                    View Price →
-                  </div>
-                </Link>
+                  <Link
+                    href={`/products/${b.slug}`}
+                    className="text-[11px] font-bold text-[#795900] hover:text-[#012d1d] transition-colors"
+                  >
+                    View {b.brand} Models →
+                  </Link>
+                </div>
               ))}
             </div>
           </div>
 
-          {/* ── About Section (keyword-rich body text) ── */}
+          {/* ── About Section (Factory Quality & Engineering Focus — No Model Cannibalization) ── */}
           <div className="bg-white rounded-2xl border border-gray-100 p-8 mb-14 shadow-sm">
             <h2 className="text-[20px] md:text-[24px] font-black text-[#012d1d] mb-5">
-              About Katayayani Enterprises — Tractor Fiber Hood Manufacturer
+              About Katayayani Enterprises — FRP Tractor Canopy Manufacturing
             </h2>
             <div className="text-[14px] text-gray-600 leading-relaxed space-y-4 max-w-[900px]">
               <p>
-                <strong>Katayayani Enterprises</strong> is India's leading manufacturer and supplier of{" "}
-                <strong>tractor fiber hood</strong> (punjabi hood / fiber chatri), based in{" "}
-                <strong>Meerut, Uttar Pradesh</strong>. We deliver our premium quality FRP hoods all across India.
+                <strong>Katayayani Enterprises</strong> is a dedicated manufacturer of rigid Fiber Reinforced Plastic (FRP) tractor roofs based in{" "}
+                <strong>Meerut, Uttar Pradesh</strong> (GSTIN: 09BGDPS3254A1ZL, IEC: BGDPS3254A), supplying farmers, tractor workshops, and agricultural dealers across India since 2010.
               </p>
               <p>
-                Our <strong>punjabi tractor hoods</strong> are manufactured using premium FRP (Fiber
-                Reinforced Plastic) — lightweight yet ultra-durable, providing complete overhead
-                protection from sun, rain, and high winds. The{" "}
-                <strong>tractor fiber hood price</strong> at Katayayani Enterprises is the most
-                competitive in India because we sell factory-direct with no middlemen.
+                Unlike roadside cloth covers or thin recycled-plastic shells, our canopies are molded with virgin isophthalic resin, multi-axial fiberglass matting, UV-stabilized automotive PU gelcoat, and reinforced mild-steel U-pipes so they withstand 45°C summer sun, monsoon downpours, and heavy field vibration without cracking or fading.
               </p>
               <p>
-                <strong>Swaraj 744 fiber hood</strong> and <strong>Swaraj 855 fiber hood</strong> are
-                our bestselling products — precision-molded for a perfect fit with zero vibration.{" "}
-                <strong>Mahindra tractor fiber hood</strong> features an integrated heat shield that
-                reduces cabin temperature significantly. <strong>Sonalika tractor fiber chatri</strong>{" "}
-                fits DI 750, Tiger 50/55 with reinforced anti-vibration mounts.
-              </p>
-              <p>
-                <strong>Eicher tractor fiber hood</strong>, <strong>New Holland tractor fiber hood</strong>,{" "}
-                <strong>Massey tractor fiber hood</strong>, and <strong>Farmtrac tractor fiber hood</strong>{" "}
-                — all available at the best price with pan-India home delivery.
-              </p>
-              <p>
-                Order your <strong>tractor fiber hood online</strong> — simply WhatsApp or call us and
-                we dispatch from Meerut within 1–3 business days across India (Express 3–5 days, Standard 10–12 days). Bulk orders and dealership inquiries welcome.
+                Choose your exact tractor brand or style from our dedicated model catalog — including heavy double-pipe Punjabi hoods, insulated down-ceiling chatris, and full U-pipe mounting bundles — and order factory-direct with pan-India doorstep delivery and Cash on Delivery support.
               </p>
             </div>
           </div>

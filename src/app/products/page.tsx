@@ -98,17 +98,10 @@ export default async function ProductsPage() {
         <ScrollReveal>
           <div className="mt-16 bg-gradient-to-br from-[#f0faf5] to-white border border-[#012d1d]/10 rounded-2xl p-5 sm:p-8 text-center">
             <h2 className="text-[20px] md:text-[24px] font-black text-[#012d1d] mb-3">
-              India&apos;s Best Tractor Fiber Hood Manufacturer
+              Factory-Direct FRP Tractor Canopies — Complete Brand Catalog
             </h2>
             <p className="text-[14px] text-gray-600 max-w-[720px] mx-auto leading-relaxed mb-4">
-              Katayayani Enterprises — Meerut (UP) — India's #1 <strong>tractor fiber hood</strong> (punjabi
-              hood / fiber chatri) manufacturer. <strong>Swaraj 744 fiber hood price</strong>,{" "}
-              <strong>Mahindra tractor fiber chatri price</strong>,{" "}
-              <strong>Sonalika fiber hood price</strong> — all at the best factory-direct rate.{" "}
-              Order <strong>tractor fiber hood online</strong> with home delivery anywhere in India.{" "}
-              <strong>Eicher tractor fiber hood</strong>,{" "}
-              <strong>Farmtrac fiber hood</strong>, <strong>New Holland tractor fiber hood</strong>,{" "}
-              <strong>Massey tractor fiber hood</strong> — all brands available.
+              Every canopy in our Meerut factory catalog ships with custom mild-steel mounting U-pipes, anti-vibration hardware, and pan-India delivery. Select your exact tractor brand or model card above to view full specifications, photos, and factory pricing.
             </p>
             <a
               href="tel:+919358273054"
