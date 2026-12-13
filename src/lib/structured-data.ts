@@ -98,7 +98,9 @@ export function generateProductSchema(product: Product) {
     sku: product.slug,
     mpn: product.slug,
     material: "Fiber Reinforced Plastic (FRP) & Heavy-Duty Mild Steel",
-    color: product.colorVariants.map((c) => c.name),
+    ...(product.colorVariants.length > 0
+      ? { color: product.colorVariants.slice(0, 3).map((c) => c.name).join("/") }
+      : {}),
     brand: {
       "@type": "Brand",
       name: product.brand,
@@ -163,6 +165,9 @@ export function generateProductSchema(product: Product) {
     additionalProperty: [
       { "@type": "PropertyValue", name: "Material", value: "Heavy-Duty Fiber Hood (FRP)" },
       { "@type": "PropertyValue", name: "Compatible Brand", value: product.brand },
+      ...(product.colorVariants.length > 0
+        ? [{ "@type": "PropertyValue", name: "Available Colors", value: product.colorVariants.map((c) => c.name).join(", ") }]
+        : []),
       ...(product.compatibleModels.length > 0
         ? [{ "@type": "PropertyValue", name: "Compatible Models", value: product.compatibleModels.slice(0, 6).join(", ") }]
         : []),
