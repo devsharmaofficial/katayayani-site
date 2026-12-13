@@ -9,7 +9,6 @@ import FloatingActions from "@/components/layout/FloatingActions";
 import ScrollReveal from "@/components/motion/ScrollReveal";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { getBlogBySlug, getBlogSlugs } from "@/lib/blogs";
-import { generateBreadcrumbSchema } from "@/lib/structured-data";
 import TractorPriceEstimator from "@/components/blog/TractorPriceEstimator";
 
 export async function generateStaticParams() {
@@ -28,17 +27,11 @@ export default async function BlogPostPage({
     notFound();
   }
 
-  const breadcrumbSchema = generateBreadcrumbSchema([
-    { name: "Home", url: "/" },
-    { name: "Blogs", url: "/blogs" },
-    { name: blog.title, url: `/blogs/${blog.slug}` },
-  ]);
-
   return (
     <>
       <Navbar />
       
-      {/* Article & Breadcrumb JSON-LD Schema for Google SEO */}
+      {/* Article JSON-LD Schema for Google SEO */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -69,10 +62,6 @@ export default async function BlogPostPage({
             }
           }),
         }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
       {/* FAQPage JSON-LD Schema for Rich Snippets */}
