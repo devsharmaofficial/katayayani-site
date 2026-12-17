@@ -7,6 +7,22 @@ import { SITE_URL, getAbsoluteImageUrl } from "@/config/site";
 import type { Product } from "@/types";
 import { testimonials, averageRating, reviewCount } from "@/lib/testimonials";
 
+const COMPACT_SKU_MAP: Record<string, string> = {
+  "heavy-duty-double-pipe-tractor-punjabi-hood-fiber-roof-canopy": "ke-double-pipe-punjabi-hood",
+  "tractor-music-system-fiber-hood-dj-canopy-punjabi-chatri": "ke-music-system-dj-fiber-hood",
+  "universal-tractor-fiber-hood-roof-canopy-chatri-punjabi-hood": "ke-universal-tractor-fiber-hood",
+};
+
+/**
+ * Google Merchant Listings enforces a strict 50-character maximum for `sku`.
+ * Preserve existing slugs <= 50 chars and map longer slugs to stable <= 50-char SKUs.
+ */
+export function getProductSku(slug: string): string {
+  if (COMPACT_SKU_MAP[slug]) return COMPACT_SKU_MAP[slug];
+  if (slug.length <= 50) return slug;
+  return slug.slice(0, 50).replace(/-+$/, "");
+}
+
 const ORGANIZATION_REF = {
   "@type": "Organization",
   "@id": `${SITE_URL}/#organization`,
@@ -95,8 +111,8 @@ export function generateProductSchema(product: Product) {
     ],
     image: product.images.map((img) => getAbsoluteImageUrl(img.src)),
     description: product.description,
-    sku: product.slug,
-    mpn: product.slug,
+    sku: getProductSku(product.slug),
+    mpn: getProductSku(product.slug),
     material: "Fiber Reinforced Plastic (FRP) & Heavy-Duty Mild Steel",
     ...(product.colorVariants.length > 0
       ? { color: product.colorVariants.slice(0, 3).map((c) => c.name).join("/") }

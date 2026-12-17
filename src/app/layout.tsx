@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   applicationName: BUSINESS_NAME,
   referrer: "origin-when-cross-origin",
   alternates: {
-    canonical: SITE_URL,
+    canonical: `${SITE_URL}/`,
   },
   openGraph: {
     type: "website",

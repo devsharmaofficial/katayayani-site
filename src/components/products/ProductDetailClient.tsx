@@ -780,8 +780,12 @@ export default function ProductDetailClient({
                 <h2 className="text-[20px] sm:text-[22px] font-black text-[#012d1d] mb-3">
                   {product.name} — Factory Price, Fitment &amp; Specifications
                 </h2>
-                <p className="text-[14px] sm:text-[15px] text-gray-700 leading-relaxed">
+                <p className="text-[14px] sm:text-[15px] text-gray-700 leading-relaxed mb-4">
                   {product.description}
+                </p>
+                <p className="text-[14px] text-gray-600 leading-relaxed">
+                  Compatible across {product.compatibleModels.slice(0, 6).join(", ")}
+                  {product.compatibleModels.length > 6 ? ` and other ${product.brand} models` : ""}, this {product.shortName} is dispatched directly from Katayayani Enterprises (Baghpat Road, Meerut) in {product.colorVariants.map((c) => c.name).join(", ")} factory-matched finishes. Every crate includes pre-drilled mild-steel U-pipes, anti-vibration rubber dampers, mounting hardware, and step-by-step installation guidance so local mechanics can bolt it onto original fender or axle points with zero welding.
                 </p>
               </div>
 

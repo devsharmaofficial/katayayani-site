@@ -10,7 +10,7 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   // Use a real content-update date rather than build time. Identical lastmod
   // values on every URL (the previous behaviour) are a weak trust signal.
-  const SITE_UPDATED = new Date("2026-12-12");
+  const SITE_UPDATED = new Date("2026-12-17");
 
   // ── Static Routes ────────────────────────────────────────────────────
   const staticRoutes: MetadataRoute.Sitemap = [

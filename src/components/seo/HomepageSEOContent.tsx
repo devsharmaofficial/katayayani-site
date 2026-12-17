@@ -113,7 +113,8 @@ const brandModels = [
       { label: "Farmtrac 60 / 45", href: "/products/farmtrac-frp-canopy" },
       { label: "Digitrac, ACE & Ford", href: "/products/digitrac-ace-ford-tractor-fiber-hood" },
       { label: "Powertrac Canopies", href: "/products/powertrac-frp-canopy" },
-      { label: "Solis & Deutz Fahr", href: "/products/solis-frp-canopy" },
+      { label: "Solis Tractor Canopies", href: "/products/solis-frp-canopy" },
+      { label: "Deutz Fahr Canopies", href: "/products/deutz-fahr-frp-canopy" },
     ],
   },
 ];
@@ -323,6 +324,9 @@ export default function HomepageSEOContent() {
               <Link href="/blogs/massey-241-farmtrac-eicher-new-holland-3630-fiber-hood-price" className="bg-white border border-gray-200 text-[#012d1d] text-[13px] font-semibold px-4 py-2 rounded-full hover:border-[#012d1d] hover:bg-[#f8faf9] transition-all shadow-sm">Massey 241, NH 3630 &amp; JD Price List</Link>
               <Link href="/blogs/tractor-fiber-hood-prices-in-india-andhra-pradesh-tamil-nadu-karnataka" className="bg-white border border-gray-200 text-[#012d1d] text-[13px] font-semibold px-4 py-2 rounded-full hover:border-[#012d1d] hover:bg-[#f8faf9] transition-all shadow-sm">AP, TN &amp; Karnataka Hood Prices</Link>
               <Link href="/blogs/best-tractor-fiber-hood-manufacturer-in-meerut-india-price-list" className="bg-white border border-gray-200 text-[#012d1d] text-[13px] font-semibold px-4 py-2 rounded-full hover:border-[#012d1d] hover:bg-[#f8faf9] transition-all shadow-sm">Meerut Factory 2026 Price List</Link>
+              <Link href="/blogs/best-tractor-fiber-hood-price-india" className="bg-white border border-gray-200 text-[#012d1d] text-[13px] font-semibold px-4 py-2 rounded-full hover:border-[#012d1d] hover:bg-[#f8faf9] transition-all shadow-sm">India Fiber Hood Price Guide</Link>
+              <Link href="/blogs/best-fiber-hood-manufacturer-india" className="bg-white border border-gray-200 text-[#012d1d] text-[13px] font-semibold px-4 py-2 rounded-full hover:border-[#012d1d] hover:bg-[#f8faf9] transition-all shadow-sm">Best FRP Hood Manufacturer</Link>
+              <Link href="/blogs/top-tractor-fiber-hood-exporter-india-katayayani-enterprises" className="bg-white border border-gray-200 text-[#012d1d] text-[13px] font-semibold px-4 py-2 rounded-full hover:border-[#012d1d] hover:bg-[#f8faf9] transition-all shadow-sm">Tractor Hood Exporter India</Link>
             </div>
           </div>
 
